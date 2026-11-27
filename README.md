@@ -66,7 +66,7 @@ QuestNomen 是一款基于 **Tauri 2**、**Next.js 15** 与 **Rust** 构建的�
 
 请前往 GitHub Releases 页面下载适合您操作系统的预构建安装包：
 
-👉 **[下载 QuestNomen 最新安装包](https://github.com/oksite/quest-nomen/releases)**
+👉 **[下载 QuestNomen 最新安装包](https://github.com/oksite/QuestNomen/releases)**
 
 - **Windows 用户**：提供 `.msi` 安装包或 `.exe` 安装程序（支持 Windows 10/11 x64）。
 - **macOS 用户**：提供 `.dmg` 安装镜像（已内置免证书深度签名适配）。

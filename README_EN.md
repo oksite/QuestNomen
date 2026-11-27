@@ -66,7 +66,7 @@ No registration required, no cloud synchronization, and no proprietary database 
 
 Visit the GitHub Releases page to download pre-built installers for your platform:
 
-👉 **[Download Latest QuestNomen Release](https://github.com/oksite/quest-nomen/releases)**
+👉 **[Download Latest QuestNomen Release](https://github.com/oksite/QuestNomen/releases)**
 
 - **Windows**: `.msi` or `.exe` installer (supports Windows 10/11 x64).
 - **macOS**: `.dmg` disk image (includes built-in deep ad-hoc signing for macOS security compatibility).
