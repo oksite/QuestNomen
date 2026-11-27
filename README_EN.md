@@ -12,8 +12,8 @@ No registration required, no cloud synchronization, and no proprietary database 
 
 ## 📸 Screenshots
 
-| Dark Theme | Light Theme |
-| :---: | :---: |
+|               Dark Theme               |               Light Theme                |
+| :------------------------------------: | :--------------------------------------: |
 | ![QuestNomen Dark Theme](doc/dark.jpg) | ![QuestNomen Light Theme](doc/light.jpg) |
 
 ---
@@ -21,6 +21,7 @@ No registration required, no cloud synchronization, and no proprietary database 
 ## ✨ Key Features
 
 ### 1. Modern Block-based & Markdown Bi-directional Editing
+
 - **Interactive Block Editing**: Built upon a deeply customized BlockNote engine, supporting draggable blocks, floating toolbar menus, and block side handles.
 - **Notion-like Slash Commands**: Type `/` to quickly insert headings (H1/H2/H3), bold, italic, blockquotes, inline code, code blocks, task lists, bulleted/numbered lists, and tables.
 - **Bi-directional Lossless Conversion**: Combines the fluid WYSIWYG editing experience of modern editors with standard Markdown plain-text persistence.
@@ -28,11 +29,13 @@ No registration required, no cloud synchronization, and no proprietary database 
 - **Native File Drag & Drop**: Drag and drop any `.md` file from your desktop into the window to open and render it instantly.
 
 ### 2. High-speed Global Search (Categorized Search Modal)
+
 - **Instant Trigger**: Press `⌘F` (macOS) / `Ctrl+F` (Windows) anytime to open the centered global search dialog.
 - **Multi-category Filtering**: Seamlessly filter results across **All / Documents / Content / Groups**.
 - **Accurate Highlighting & Fast Navigation**: Searches filenames and body text in real time with keyword highlighting and snippet previews. Navigate with arrow keys and press Enter to jump directly to the target.
 
 ### 3. Dual-tier Data Safety & High-availability Defense
+
 - **Tier 1 (Accidental Misoperation & Modification Defense)**:
   - **Native Recycle Bin / Trash Protection**: Integrates with system-level recycling mechanisms (macOS Trash / Windows Recycle Bin) instead of irreversible physical hard deletion.
   - **Document Lock Mode (Read-Only Mode)**: Lock important notes via the top header button or context menu; locked documents display a `Read-only` badge and strictly forbid inadvertent edits.
@@ -41,6 +44,7 @@ No registration required, no cloud synchronization, and no proprietary database 
   - **Local Version History & Snapshots**: Automatically creates timestamped version snapshots on save (retaining up to 30 revisions per note). Features a dual-pane history inspector to preview snapshots and restore prior versions in one click.
 
 ### 4. Thoughtful File Management & Refined UX
+
 - **Clean Document Display**: Automatically strips redundant `.md` extensions across the sidebar file tree, recent files list, and history modals.
 - **Title-to-Filename Auto-Naming**: Typing an H1 title (e.g. `# Quarterly Plan`) on a newly created untitled document automatically renames the underlying file to `Quarterly Plan.md` on disk.
 - **Header Quick Rename**: Double-click the top header title or click the pencil button to rename documents on the fly.
@@ -50,23 +54,11 @@ No registration required, no cloud synchronization, and no proprietary database 
 - **Hidden Dot-directory Filtering**: Automatically filters out internal directories such as `.questnomen-history`, `.questnomen-trash`, and `.git` from the sidebar file tree.
 
 ### 5. Cross-platform Interface & Theme Design
+
 - **Dark & Light Modes**: Specially tuned high-contrast dark theme and clean light theme, remembered across sessions.
 - **Native Titlebar Integration**: Beautifully adapts to macOS traffic lights overlay and Windows native titlebar theme synchronization.
 - **Polished Details**: Compact 3px floating scrollbar and minimalist borderless window design.
 - **Bilingual Interface**: Toggle between Simplified Chinese and English instantly.
-
----
-
-## 🛠️ Architecture & Tech Stack
-
-| Layer | Technology | Details |
-| :--- | :--- | :--- |
-| **Desktop Shell & Native Backend** | **Tauri 2 / Rust** | Ultra-low memory footprint, native execution speed, safe filesystem IPC |
-| **Frontend Framework** | **Next.js 15 / React 19** | Modern component-based UI with Static HTML Export |
-| **Editor Core** | **BlockNote / ProseMirror** | Block-based rich text with bi-directional Markdown parsing |
-| **Component Library & Icons** | **Mantine Core / Lucide React** | Minimalist modern design system |
-| **Testing** | **Vitest / Testing Library / Cargo** | 42+ automated unit tests across frontend and Rust backend |
-| **CI/CD Pipeline** | **GitHub Actions** | Automated cross-platform packaging (Windows MSI/EXE + macOS DMG) |
 
 ---
 
@@ -92,20 +84,24 @@ Visit the GitHub Releases page to download pre-built installers for your platfor
 ## 💻 System Requirements & Installation
 
 ### Supported Platforms
+
 - **macOS**: macOS 11 (Big Sur) and newer (Supports Apple Silicon M-series & Intel x64).
 - **Windows**: Windows 10 / 11 64-bit (Powered by Microsoft Edge WebView2 Runtime).
 
 ### Installation Guide
+
 1. **macOS Users**:
    - Visit the [Releases Page](https://github.com/oksite/QuestNomen/releases) and download the latest `.dmg` installer.
    - Double-click to open and drag `QuestNomen.app` into your `Applications` folder.
-   - *If prompted about an unverified developer on first launch, navigate to macOS **System Settings -> Privacy & Security** and click **Open Anyway**.*
+   - _If prompted about an unverified developer on first launch, navigate to macOS **System Settings -> Privacy & Security** and click **Open Anyway**._
 2. **Windows Users**:
    - Visit the [Releases Page](https://github.com/oksite/QuestNomen/releases) and download the `.exe` (setup installer) or `.msi` package.
    - Run the installer and launch the app.
 
 ### 💬 Community & Feedback
+
 We appreciate your feedback and contributions to improving QuestNomen!
+
 - Report bugs or submit feature requests via [GitHub Issues](https://github.com/oksite/QuestNomen/issues).
 - Share ideas and discussions to help shape the future of QuestNomen.
 
