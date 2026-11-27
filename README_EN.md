@@ -91,9 +91,15 @@ Visit the GitHub Releases page to download pre-built installers for your platfor
 ### Installation Guide
 
 1. **macOS Users**:
-   - Visit the [Releases Page](https://github.com/oksite/QuestNomen/releases) and download the latest `.dmg` installer.
+   - Visit the [Releases Page](https://github.com/oksite/QuestNomen/releases) and download the `.dmg` installer for your CPU architecture (`aarch64` for Apple Silicon M-series, `x64` for Intel).
    - Double-click to open and drag `QuestNomen.app` into your `Applications` folder.
-   - _If prompted about an unverified developer on first launch, navigate to macOS **System Settings -> Privacy & Security** and click **Open Anyway**._
+   - **First Launch Security Notice (Gatekeeper)**:
+     As an open-source tool without an expensive commercial Apple Developer ID, macOS may display: *"Apple cannot verify that 'QuestNomen...' is free of malware"*.
+     - **Option 1 (System Settings)**: Click **Done** on the dialog ➜ Open macOS **System Settings -> Privacy & Security** ➜ Scroll down to **Security** ➜ Click **Open Anyway**.
+     - **Option 2 (Terminal)**: Run the following command to remove all quarantine and provenance tags completely:
+       ```bash
+       xattr -cr ~/Downloads/QuestNomen*.dmg
+       ```
 2. **Windows Users**:
    - Visit the [Releases Page](https://github.com/oksite/QuestNomen/releases) and download the `.exe` (setup installer) or `.msi` package.
    - Run the installer and launch the app.

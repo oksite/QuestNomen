@@ -91,9 +91,15 @@ QuestNomen 是一款基于 **Tauri 2**、**Next.js 15** 与 **Rust** 构建的�
 ### 安装指南
 
 1. **macOS 用户**：
-   - 前往 [Releases 发布页面](https://github.com/oksite/QuestNomen/releases) 下载最新的 `.dmg` 安装镜像。
+   - 前往 [Releases 发布页面](https://github.com/oksite/QuestNomen/releases) 下载适合您架构的 `.dmg` 安装镜像（M 系列芯片推荐 `aarch64` / `universal`）。
    - 双击打开镜像，将 `QuestNomen.app` 拖入 `Applications` 应用程序文件夹。
-   - _首次打开若提示“无法验证开发者”，请在 macOS **系统设置 -> 隐私与安全性** 中点击 **“仍要打开”** 即可。_
+   - **首次打开提示处理（Apple 无法验证开发者）**：
+     未购买 Apple 商业证书的独立软件首次打开可能会被 Gatekeeper 拦截，请按以下任一方式解锁：
+     - **方案 A（系统设置解除，最简单）**：点击弹窗的 **【完成】**（勿选移到废纸篓）➜ 打开 Mac **系统设置 -> 隐私与安全性** ➜ 向下滑动到“安全性”区域 ➜ 点击 **“仍要打开”**。
+     - **方案 B（终端一键秒解）**：打开终端运行以下命令即可直接解除全部安全锁定：
+       ```bash
+       xattr -cr ~/Downloads/QuestNomen*.dmg
+       ```
 2. **Windows 用户**：
    - 前往 [Releases 发布页面](https://github.com/oksite/QuestNomen/releases) 下载 `.exe`（向导安装版）或 `.msi`（企业免配置安装版）。
    - 双击运行安装程序，按提示完成安装并启动。
