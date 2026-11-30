@@ -12,9 +12,9 @@ QuestNomen 是一款基于 **Tauri 2**、**Next.js 15** 与 **Rust** 构建的�
 
 ## 📸 界面预览
 
-|         暗色主题 (Dark Mode)         |         亮色主题 (Light Mode)         |
-| :----------------------------------: | :-----------------------------------: |
-| ![QuestNomen 暗色主题](doc/dark.jpg) | ![QuestNomen 亮色主题](doc/light.jpg) |
+|           暗色主题 (Dark Mode)            |           亮色主题 (Light Mode)            |
+| :---------------------------------------: | :----------------------------------------: |
+| ![QuestNomen 暗色主题](docs/img/dark.jpg) | ![QuestNomen 亮色主题](docs/img/light.jpg) |
 
 ---
 

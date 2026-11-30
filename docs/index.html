@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuestNomen - 本地优先的极简 Markdown 桌面知识库</title>
+  <meta name="description" content="QuestNomen 是一款基于 Tauri 2、Next.js 15 与 Rust 构建的极简、安全、本地优先 Markdown 桌面知识库。无需账号、无需云端，纯标准 .md 存储，内置双梯队防丢与代码高亮。">
+  <meta name="keywords" content="QuestNomen, Markdown 编辑器, 本地优先, Local-First, Tauri 2, 知识库, 笔记软件, BlockNote">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
+  <link rel="shortcut icon" href="favicon.ico?v=3">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(22, 24, 33, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(191, 236, 96, 0.35);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #BFEC60;
+      --accent-soft: rgba(191, 236, 96, 0.15);
+      --accent-glow: rgba(191, 236, 96, 0.25);
+      --blue-accent: #38bdf8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 背景柔光晕染 */
+    .bg-glow-1 {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(191, 236, 96, 0.12) 0%, rgba(56, 189, 248, 0.06) 40%, transparent 70%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-glow-2 {
+      position: absolute;
+      top: 1400px;
+      left: 20%;
+      width: 600px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 顶部导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 10, 15, 0.75);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(191, 236, 96, 0.4));
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand:hover .brand-logo {
+      filter: drop-shadow(0 0 14px rgba(191, 236, 96, 0.65));
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-github:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* 首屏 Hero 区域 */
+    .hero {
+      padding: 90px 0 60px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(191, 236, 96, 0.3);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span.dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span.gradient-text {
+      background: linear-gradient(135deg, #ffffff 40%, #BFEC60 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      font-size: 1.18rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #0d1203;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      box-shadow: 0 0 24px var(--accent-glow);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(191, 236, 96, 0.45);
+      background: #c7f36d;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 600;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      font-size: 0.88rem;
+      color: #6b7280;
+    }
+
+    /* 软件窗口预览区 */
+    .preview-section {
+      margin-top: 50px;
+      margin-bottom: 110px;
+    }
+
+    .preview-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .window-frame {
+      background: rgba(18, 20, 29, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(191, 236, 96, 0.08);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .window-header {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      background: rgba(14, 16, 22, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot-item {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .window-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #71717a;
+      font-family: ui-monospace, monospace;
+      margin-right: 48px;
+    }
+
+    .window-content {
+      position: relative;
+      background: #111217;
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .window-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 特性卖点网格 */
+    .features-section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .feature-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .feature-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* 对比表格区域 */
+    .compare-section {
+      padding: 90px 0;
+    }
+
+    .compare-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+    }
+
+    .compare-table th {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      font-weight: 600;
+      color: #fff;
+      width: 25%;
+    }
+
+    .compare-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .highlight-cell {
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+
+    /* 下载矩阵卡片 */
+    .download-section {
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .download-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .download-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .download-card.primary {
+      border-color: rgba(191, 236, 96, 0.4);
+      background: linear-gradient(180deg, rgba(191, 236, 96, 0.05) 0%, rgba(22, 24, 33, 0.85) 100%);
+    }
+
+    .card-top {
+      margin-bottom: 24px;
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .platform-icon {
+      font-size: 1.8rem;
+    }
+
+    .platform-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .platform-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .download-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .dl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .dl-btn.featured {
+      background: var(--accent);
+      color: #0d1203;
+      border: none;
+    }
+
+    .dl-btn.featured:hover {
+      background: #c7f36d;
+    }
+
+    .dl-btn span.tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .gatekeeper-tip {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #71717a;
+      line-height: 1.5;
+    }
+
+    /* 帮助文档与 FAQ 模块 */
+    .faq-section {
+      padding: 90px 0 120px;
+    }
+
+    .faq-container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    /* macOS 专属修复高光卡片 */
+    .mac-fix-card {
+      background: linear-gradient(180deg, rgba(191, 236, 96, 0.08) 0%, rgba(22, 24, 33, 0.9) 100%);
+      border: 1px solid rgba(191, 236, 96, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6), 0 0 30px rgba(191, 236, 96, 0.05);
+    }
+
+    .mac-fix-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mac-fix-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(191, 236, 96, 0.25);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .mac-fix-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(191, 236, 96, 0.12);
+      border: 1px solid rgba(191, 236, 96, 0.25);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin-bottom: 6px;
+    }
+
+    .mac-fix-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .mac-fix-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .mac-fix-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 方案卡片 (上下层结构，避免多列挤压) */
+    .solution-block {
+      background: rgba(14, 16, 22, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-top: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    .solution-block:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .solution-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .solution-tag-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .solution-badge-num {
+      background: var(--accent);
+      color: #0d1203;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .solution-badge-num.alt {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .solution-badge-sub {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* 方案 A 横向三步流 */
+    .steps-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-num-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(191, 236, 96, 0.15);
+      border: 1px solid rgba(191, 236, 96, 0.3);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-text strong {
+      display: block;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .solution-tip {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      line-height: 1.55;
+    }
+
+    .solution-tip code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e5e7eb;
+      font-family: ui-monospace, monospace;
+      font-size: 0.82rem;
+    }
+
+    /* 终端代码组件 (全宽自适应，不挤压) */
+    .terminal-box {
+      background: #090a0f;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .terminal-prefix {
+      color: #6b7280;
+      user-select: none;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .terminal-code {
+      color: #BFEC60;
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+      flex: 1;
+      min-width: 0;
+      padding-bottom: 2px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .btn-copy.copied {
+      background: rgba(191, 236, 96, 0.2);
+      border-color: rgba(191, 236, 96, 0.4);
+      color: #BFEC60;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .btn-copy.copied {
+      background: rgba(191, 236, 96, 0.2);
+      border-color: rgba(191, 236, 96, 0.4);
+      color: #BFEC60;
+    }
+
+    /* 交互式常见问答 Accordion 列表 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .faq-item.active {
+      border-color: rgba(191, 236, 96, 0.35);
+      background: rgba(22, 24, 33, 0.95);
+    }
+
+    .faq-header {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .faq-cat-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .faq-toggle-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-toggle-icon {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-body {
+      padding: 0 22px 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 14px;
+    }
+
+    .faq-item.active .faq-body {
+      display: block;
+    }
+
+    .faq-body p {
+      margin-bottom: 8px;
+    }
+
+    .faq-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-body code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e5e7eb;
+      font-size: 0.86rem;
+      font-family: ui-monospace, monospace;
+    }
+
+    /* 底部 Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 48px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* 移动端自适应 */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2.5rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .download-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .steps-flow { grid-template-columns: 1fr; }
+      .mac-fix-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- 顶部导航栏 -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="logo.svg" alt="QuestNomen" width="32" height="32" class="brand-logo">
+        <span>QuestNomen</span>
+      </a>
+
+    
+      <div class="nav-actions">
+        <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" class="btn-github">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>Star on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 首屏 Hero 区域 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>QuestNomen v2.0 正式发布 · 本地优先新范式</span>
+      </div>
+
+      <h1>
+        让思考自由流淌<br>
+        <span class="gradient-text">让文档长久安放于本地</span>
+      </h1>
+
+      <p class="lead">
+        无需注册账号、无需云端存储、拒绝专有数据库捆绑。<br>
+        基于 <strong>Tauri 2</strong> 与 <strong>Rust</strong> 打造的极简桌面 Markdown 知识库，兼具所见即所得排版与纯文本安全。
+      </p>
+
+      <div class="hero-cta">
+        <div class="cta-buttons">
+          <a href="#download" id="hero-primary-dl" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2 2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="hero-dl-text">免费下载 QuestNomen</span>
+          </a>
+
+          <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span>探索开源仓库</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+        <p class="cta-note">完全免费 · 木兰开源许可 · 适配 macOS (M系列/Intel) 与 Windows 10/11</p>
+      </div>
+
+      <!-- 软件窗口交互预览 -->
+      <div class="preview-section" id="preview">
+        <div class="preview-tabs">
+          <button class="tab-btn active" id="tab-dark" onclick="switchTheme('dark')">🌙 暗色主题 (Dark Mode)</button>
+          <button class="tab-btn" id="tab-light" onclick="switchTheme('light')">☀️ 亮色主题 (Light Mode)</button>
+        </div>
+
+        <div class="window-frame">
+          <div class="window-header">
+            <div class="window-dots">
+              <div class="dot-item dot-red"></div>
+              <div class="dot-item dot-yellow"></div>
+              <div class="dot-item dot-green"></div>
+            </div>
+            <div class="window-title">QuestNomen - 本地文档编辑与知识管理</div>
+          </div>
+          <div class="window-content">
+            <img id="preview-img" src="img/dark.jpg" alt="QuestNomen 软件界面预览" class="window-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心特性网格 -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">回归纯粹的个人知识管理</h2>
+        <p class="section-desc">抛弃沉重的云端依赖，让每一次敲击键盘都伴随着安心与流畅。</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- 特性 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">🔒</div>
+          <h3>100% 本地优先，数据零上传</h3>
+          <p>没有注册登录，没有后台联网上传，不绑定专有数据库。所有的文档均为标准 <code>.md</code> 纯文本，任何外部编辑器均可随时打开与自由备份。</p>
+        </div>
+
+        <!-- 特性 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">✍️</div>
+          <h3>块级富文本 + 自由 Markdown</h3>
+          <p>基于 BlockNote 深度定制，键入 <code>/</code> 即可快速唤出多级标题、代码块、列表与表格。享受类似飞书 / Notion 的现代交互，同时保留纯净 Markdown 文本存储。</p>
+        </div>
+
+        <!-- 特性 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">🛡️</div>
+          <h3>双梯队数据防丢机制</h3>
+          <p>内置自动保护备份机制与完整的历史快照体系。无论是意外关闭还是系统断电，随时一键时间旅行，精准回滚历史版本。</p>
+        </div>
+
+        <!-- 特性 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">🎨</div>
+          <h3>VS Code 级语法高亮</h3>
+          <p>内置 Shiki 离线高亮引擎，完美支持 Bash、SQL、Docker、TypeScript、Python、JSON 等 20+ 常用语言。代码块与行内代码胶囊化排版，赏心悦目。</p>
+        </div>
+
+        <!-- 特性 5 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Tauri 2 原生轻量架构</h3>
+          <p>告别动辄数百兆内存的臃肿 Electron 壳。基于 Rust 与平台原生 WebView 构建，冷启动毫秒级响应，安装包仅十几兆，常驻内存极低。</p>
+        </div>
+
+        <!-- 特性 6 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">🔍</div>
+          <h3>全局模糊搜索与多标签页</h3>
+          <p>支持按标题与正文关键字快速模糊检索，瞬间定位历史记录。多标签页自由开合与自动标题提取，让长篇写作井井有条。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品对比区域 -->
+  <section class="compare-section" id="compare">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">为什么选择 QuestNomen？</h2>
+        <p class="section-desc">比云笔记更私密安全，比传统文本编辑器更优雅智能。</p>
+      </div>
+
+      <div class="compare-card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th class="highlight-cell">QuestNomen</th>
+              <th>传统商业云笔记</th>
+              <th>普通 Markdown 工具</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>数据自主权</td>
+              <td class="highlight-cell">100% 本地明文掌控</td>
+              <td>保存在云端服务器，存在隐私与停服风险</td>
+              <td>保存在本地</td>
+            </tr>
+            <tr>
+              <td>账号依赖</td>
+              <td class="highlight-cell">无需注册，即开即用</td>
+              <td>必须注册登录账号，强绑定绑定手机</td>
+              <td>通常无需账号</td>
+            </tr>
+            <tr>
+              <td>编辑体验</td>
+              <td class="highlight-cell">块级富文本 + 斜杠命令交互</td>
+              <td>功能复杂臃肿，干扰创作</td>
+              <td>纯单调代码高亮，缺乏排版质感</td>
+            </tr>
+            <tr>
+              <td>数据安全防丢</td>
+              <td class="highlight-cell">内置双梯队快照 + 历史版本回滚</td>
+              <td>依赖网络同步冲突处理</td>
+              <td>通常仅简单覆盖保存，误删难找回</td>
+            </tr>
+            <tr>
+              <td>系统资源占用</td>
+              <td class="highlight-cell">极低 (Tauri 2 / Rust 原生架构)</td>
+              <td>极高 (通常占用 400MB+ 内存)</td>
+              <td>中等或偏高</td>
+            </tr>
+            <tr>
+              <td>代码语法高亮</td>
+              <td class="highlight-cell">VS Code 同源 Shiki 引擎内置</td>
+              <td>通常语法着色较弱</td>
+              <td>视插件而定</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载区域 -->
+  <section class="download-section" id="download">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">立即开启专注写作</h2>
+        <p class="section-desc">无商业推广、无捆绑软件，直接下载对应平台的最新安装镜像。</p>
+      </div>
+
+      <div class="download-grid">
+        <!-- macOS -->
+        <div class="download-card" id="card-mac">
+          <div class="card-top">
+            <div class="platform-header">
+              <span class="platform-icon">🍎</span>
+              <span class="platform-name">macOS</span>
+            </div>
+            <p class="platform-desc">原生适配 Apple Silicon (M1/M2/M3/M4 系列芯片) 及 Intel x64 架构。要求 macOS 11 (Big Sur) 及更高版本。</p>
+          </div>
+
+          <div class="download-options">
+            <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" class="dl-btn featured">
+              <span>下载 macOS 安装镜像 (.dmg)</span>
+              <span class="tag">最新 Release</span>
+            </a>
+          </div>
+
+          <p class="gatekeeper-tip">
+            💡 <strong>首次打开提示</strong>：由于开源软件未购买苹果商业年费证书，首次双击如提示“无法验证开发者”或“已损坏”，请前往下方系统设置或终端解锁。<a href="#faq" style="color:var(--accent); text-decoration:none; margin-left:4px; font-weight:600;">查看 macOS 详细修复指引 ↓</a>
+          </p>
+        </div>
+
+        <!-- Windows -->
+        <div class="download-card" id="card-win">
+          <div class="card-top">
+            <div class="platform-header">
+              <span class="platform-icon">🪟</span>
+              <span class="platform-name">Windows</span>
+            </div>
+            <p class="platform-desc">支持 Windows 10 与 Windows 11 64 位操作系统。依赖系统内置的 Microsoft Edge WebView2 Runtime。</p>
+          </div>
+
+          <div class="download-options">
+            <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" class="dl-btn featured">
+              <span>下载 Windows 安装程序 (.exe / .msi)</span>
+              <span class="tag">最新 Release</span>
+            </a>
+          </div>
+
+          <p class="gatekeeper-tip">
+            💡 支持 NSIS 向导安装包与企业级 MSI 部署包，下载后双击即可自动完成安装并创建桌面快捷方式。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题与使用帮助 -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">HELP & FAQ</span>
+        <h2 class="section-title">常见疑问与使用指南</h2>
+        <p class="section-desc">解决安装、排错与日常管理中的所有困惑，安心体验纯本地笔记。</p>
+      </div>
+
+      <div class="faq-container">
+        <!-- macOS 专属安装排错高光卡片 -->
+        <div class="mac-fix-card">
+          <div class="mac-fix-header">
+            <div class="mac-fix-icon">🍎</div>
+            <div class="mac-fix-meta">
+              <div class="mac-fix-badge">重点指引 · macOS Gatekeeper 安全拦截排错</div>
+              <h3 class="mac-fix-title">macOS 首次打开提示“无法验证开发者”或“已损坏”如何解决？</h3>
+              <p class="mac-fix-desc">
+                QuestNomen 属于纯净开源软件，未向苹果官方购买高昂年费的商业签名证书。macOS 默认的安全门禁机制（Gatekeeper）在首次打开未签名应用时会进行警告拦截。<strong>此为正常系统机制，请放心使用，通过以下任一方式即可秒解：</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- 方案 A：系统设置放行（横向三步流，清晰宽敞） -->
+          <div class="solution-block">
+            <div class="solution-header">
+              <div class="solution-tag-label">
+                <span class="solution-badge-num">方案 A</span>
+                <strong>系统设置放行</strong>
+              </div>
+              <span class="solution-badge-sub">推荐小白 · 无需命令行</span>
+            </div>
+
+            <div class="steps-flow">
+              <div class="step-card">
+                <div class="step-num-badge">1</div>
+                <div class="step-text">
+                  <strong>点击【完成】</strong>
+                  <p>首次双击弹窗提示拦截时，点击“完成”（切勿移到废纸篓）。</p>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-num-badge">2</div>
+                <div class="step-text">
+                  <strong>打开系统设置</strong>
+                  <p>进入 Mac <strong>「系统设置」➜「隐私与安全性」</strong>。</p>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-num-badge">3</div>
+                <div class="step-text">
+                  <strong>点击【仍要打开】</strong>
+                  <p>滑到“安全性”区域，点击<strong>【仍要打开】</strong>并输入开机密码。</p>
+                </div>
+              </div>
+            </div>
+            <p class="solution-tip">💡 <strong>免设置小技巧</strong>：也可以在「访达 ➜ 应用程序」中，按住 <code>Control</code> 键同时右键点击 QuestNomen，选择“打开”。</p>
+          </div>
+
+          <!-- 方案 B：终端一行命令秒解（全宽代码块，不挤压） -->
+          <div class="solution-block">
+            <div class="solution-header">
+              <div class="solution-tag-label">
+                <span class="solution-badge-num alt">方案 B</span>
+                <strong>终端一行命令秒解</strong>
+              </div>
+              <span class="solution-badge-sub">极客首选 · 彻底放行</span>
+            </div>
+
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">
+              打开 Mac 自带的「终端 (Terminal)」应用，直接粘贴执行以下命令：
+            </p>
+
+            <div class="terminal-box">
+              <div class="terminal-prefix">$</div>
+              <div class="terminal-code">sudo xattr -rd com.apple.quarantine /Applications/QuestNomen.app</div>
+              <button type="button" class="btn-copy" onclick="copyCommand(this, 'sudo xattr -rd com.apple.quarantine /Applications/QuestNomen.app')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>复制命令</span>
+              </button>
+            </div>
+
+            <p class="solution-tip" style="margin-top:10px;">
+              💡 若是刚下载完尚未拖入应用程序的 <code>.dmg</code> 镜像，也可直接执行：<br>
+              <code>xattr -cr ~/Downloads/QuestNomen*.dmg</code>
+            </p>
+          </div>
+        </div>
+
+        <!-- 交互式 FAQ 折叠列表 -->
+        <div class="faq-list">
+          <!-- FAQ 1 -->
+          <div class="faq-item active">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <span class="faq-cat-tag">数据存储</span>
+                <span>我的笔记和知识库究竟保存在哪里？如何自由备份？</span>
+              </div>
+              <div class="faq-toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p>所有的文档均 100% 保存在您本地电脑的实际物理磁盘中（默认位于系统的 <code>Documents/QuestNomen/</code> 目录下）。</p>
+              <p>软件底部状态栏会清晰显示当前真实生效的物理存储绝对路径。文档均为标准的纯文本 <code>.md</code>，您可以直接使用系统访达或文件资源管理器打开，随时使用 VS Code、Obsidian、Typora 编辑或直接打包压缩备份，毫无格式捆绑。</p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <span class="faq-cat-tag">多端同步</span>
+                <span>如果我想在多台电脑间同步笔记，应该怎么做？</span>
+              </div>
+              <div class="faq-toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p>因为 QuestNomen 采用标准纯文本与目录树存储，您可以任意搭配自己喜欢的同步方案：</p>
+              <p>
+                • <strong>云盘直存</strong>：直接将整个知识库文件夹建在 iCloud Drive、OneDrive、Dropbox 或坚果云内，实现多设备自动云同步；<br>
+                • <strong>Git 版本同步</strong>：在知识库目录执行 <code>git init</code>，推送到私有 GitHub / Gitee 仓库，兼具代码级版本追溯；<br>
+                • <strong>局域网直连</strong>：使用开源的 Syncthing 进行局域网内点对点加密直连同步，不经过任何第三方云服务器。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <span class="faq-cat-tag">安全防丢</span>
+                <span>误删文档或遭遇意外断电关机，会导致内容损坏丢失吗？</span>
+              </div>
+              <div class="faq-toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p>QuestNomen 建立了双梯队数据高可用与防丢体系：</p>
+              <p>
+                • <strong>回收站软删除</strong>：删除文档时直接调用系统底层废纸篓 / 回收站，绝不进行不可逆的物理硬抹除，误删可从容找回；<br>
+                • <strong>原子写入（Atomic Write）</strong>：保存时先写临时文件，落盘校验后再原子重命名，杜绝断电导致 0 字节文件损坏；<br>
+                • <strong>本地版本历史快照</strong>：每次编辑保存自动在后台生成时间戳版本快照（单文档最多保留 30 个版本），随时一键对比并时间旅行回滚。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <span class="faq-cat-tag">开源协议</span>
+                <span>软件未来会收费、商业变现或转为云端订阅吗？</span>
+              </div>
+              <div class="faq-toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p>QuestNomen 坚定践行“本地优先 (Local-First)”的设计哲学，采用<strong>木兰宽松许可证 (MulanPSL-2.0)</strong> 完全开源。</p>
+              <p>核心桌面端功能永久保持离线可用，绝不强制注册账号，绝无商业隐私追踪。您的数据所有权 100% 属于您自己。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer">版本发布记录</a>
+        <a href="https://github.com/oksite/QuestNomen/issues" target="_blank" rel="noopener noreferrer">意见与反馈 (Issues)</a>
+      </div>
+      <p>QuestNomen 采用 <a href="https://github.com/oksite/QuestNomen/blob/main/LICENSE" target="_blank" style="color:var(--text-muted);">木兰宽松许可证 (MulanPSL-2.0)</a> 开源 · Designed for independent thinkers.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 切换暗色 / 亮色主题预览截图
+    function switchTheme(theme) {
+      const img = document.getElementById('preview-img');
+      const tabDark = document.getElementById('tab-dark');
+      const tabLight = document.getElementById('tab-light');
+
+      if (theme === 'dark') {
+        img.src = 'img/dark.jpg';
+        tabDark.classList.add('active');
+        tabLight.classList.remove('active');
+      } else {
+        img.src = 'img/light.jpg';
+        tabLight.classList.add('active');
+        tabDark.classList.remove('active');
+      }
+    }
+
+    // FAQ 手风琴折叠展开
+    function toggleFaq(headerElement) {
+      const item = headerElement.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('active');
+      item.classList.toggle('active', !isOpen);
+    }
+
+    // 复制命令到剪贴板
+    function copyCommand(btn, text) {
+      if (!navigator.clipboard) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showCopiedState(btn);
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showCopiedState(btn);
+      }).catch(() => {
+        showCopiedState(btn);
+      });
+    }
+
+    function showCopiedState(btn) {
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span>已复制</span>`;
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+
+    // 智能操作系统检测，优化首屏下载按钮文案
+    (function detectOS() {
+      const userAgent = window.navigator.userAgent || '';
+      const platform = window.navigator.platform || '';
+      const isMac = /Mac/i.test(platform) || /Mac/i.test(userAgent);
+      const isWindows = /Win/i.test(platform) || /Win/i.test(userAgent);
+
+      const heroBtnText = document.getElementById('hero-dl-text');
+      const cardMac = document.getElementById('card-mac');
+      const cardWin = document.getElementById('card-win');
+
+      if (isMac) {
+        heroBtnText.textContent = '下载 macOS 版 (.dmg)';
+        if (cardMac) cardMac.classList.add('primary');
+      } else if (isWindows) {
+        heroBtnText.textContent = '下载 Windows 版 (.exe / .msi)';
+        if (cardWin) cardWin.classList.add('primary');
+      } else {
+        heroBtnText.textContent = '前往下载最新版本';
+      }
+    })();
+  </script>
+</body>
+</html>

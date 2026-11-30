@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 92 328 328" width="512" height="512">
+  <defs>
+    <linearGradient
+      id="logo-gradient-accent"
+      x1="511.18"
+      y1="383.55"
+      x2="531.39"
+      y2="383.55"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#D8FF7A" />
+      <stop offset="100%" stop-color="#8AC22A" />
+    </linearGradient>
+    <linearGradient
+      id="logo-gradient-main"
+      x1="399.44"
+      y1="338.31"
+      x2="726.83"
+      y2="338.31"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#D8FF7A" />
+      <stop offset="50%" stop-color="#BFEC60" />
+      <stop offset="100%" stop-color="#8AC22A" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(96, 96) scale(0.9774)">
+    <g transform="translate(-399.44, -174.61)">
+      <path
+        d="M529.93 380.12c-2.84-3.05-7.64-4.39-18.75.4a66 66 0 0 0 7.5 6.45c9.62 7.48 15.63-2.15 11.25-6.85z"
+        fill="url(#logo-gradient-accent)"
+      />
+      <path
+        d="M563.14 174.61a163.7 163.7 0 1 0 163.69 163.7 163.7 163.7 0 0 0-163.69-163.7zM655.2 379.2c-19.52 23.29-48.82 16.58-52.79 9.38l-.45-1.15a70.41 70.41 0 1 0-90.78-6.91c.52-.47 6.68-25.21 34.91-26.38 17.91-.74 40.61 14.19 56.19 64 0 0 16 48.72 39.81 45.6 1.23-.17 1.81.26.61 1.35s-3.05 2-6.75 2.77c-37.06 7.34-47-25.83-83.49-30.39-55.08-6.9-99.1-50.56-99.1-107 0-59.15 48.12-110.28 107.27-110.28s112.28 45.89 112.28 110.31a73.86 73.86 0 0 1-17.71 48.7z"
+        fill="url(#logo-gradient-main)"
+      />
+    </g>
+  </g>
+</svg>
