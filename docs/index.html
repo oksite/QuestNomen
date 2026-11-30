@@ -1713,44 +1713,44 @@
               <!-- 侧边栏 -->
               <aside class="demo-sidebar">
                 <div class="demo-sidebar-actions">
-                  <button type="button" class="demo-btn-new-doc" onclick="createNewDemoDoc()" title="新建临时文档">
+                  <button type="button" class="demo-btn-new-doc" onclick="createNewDemoDoc()" title="Create New Doc">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    <span>新建文档</span>
+                    <span data-i18n="demo.new_doc">New Doc</span>
                   </button>
-                  <button type="button" class="demo-btn-search" onclick="openDemoSearch()" title="全局搜索 (⌘F)">
+                  <button type="button" class="demo-btn-search" onclick="openDemoSearch()" title="Global Search (⌘F)">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                   </button>
                 </div>
 
                 <ul class="demo-tree">
                   <li class="demo-tree-group-title">
-                    <span>快速入门</span>
+                    <span data-i18n="demo.group.getting_started">Getting Started</span>
                     <span style="font-size:0.68rem; opacity:0.6;">3</span>
                   </li>
                   <li class="demo-doc-item active" id="demo-nav-welcome" onclick="selectDemoDoc('welcome')">
                     <span class="demo-doc-icon">✨</span>
-                    <span class="demo-doc-title">欢迎体验 QuestNomen</span>
+                    <span class="demo-doc-title" data-i18n="demo.doc.welcome">Welcome to QuestNomen</span>
                   </li>
                   <li class="demo-doc-item" id="demo-nav-tauri" onclick="selectDemoDoc('tauri')">
                     <span class="demo-doc-icon">⚡</span>
-                    <span class="demo-doc-title">Tauri 2 原生轻量架构</span>
+                    <span class="demo-doc-title" data-i18n="demo.doc.tauri">Tauri 2 Native Architecture</span>
                   </li>
                   <li class="demo-doc-item" id="demo-nav-security" onclick="selectDemoDoc('security')">
                     <span class="demo-doc-icon">🛡️</span>
-                    <span class="demo-doc-title">双梯队数据防丢机制</span>
+                    <span class="demo-doc-title" data-i18n="demo.doc.security">Two-Tier Data Protection</span>
                   </li>
 
                   <li class="demo-tree-group-title" style="margin-top:8px;">
-                    <span>最近编辑</span>
+                    <span data-i18n="demo.group.recent">Recent Drafts</span>
                   </li>
                   <li class="demo-doc-item" id="demo-nav-draft" onclick="selectDemoDoc('draft')">
                     <span class="demo-doc-icon">📝</span>
-                    <span class="demo-doc-title">快速体验随手记</span>
+                    <span class="demo-doc-title" data-i18n="demo.doc.draft">Quick Draft Notes</span>
                   </li>
                 </ul>
 
                 <div class="demo-sidebar-footer">
-                  <div class="demo-storage-pill" title="本地安全存储路径">
+                  <div class="demo-storage-pill" title="Local Secure Storage">
                     <span class="demo-storage-dot"></span>
                     <span>Documents/QuestNomen</span>
                   </div>
@@ -1763,20 +1763,20 @@
                 <!-- 顶栏控制 -->
                 <div class="demo-top-bar">
                   <div class="demo-breadcrumb">
-                    <span style="opacity:0.6;">知识库</span>
+                    <span style="opacity:0.6;" data-i18n="demo.crumb.root">Vault</span>
                     <span style="opacity:0.4;">/</span>
-                    <span id="demo-current-title-crumb" style="font-weight:600; color:var(--app-text);">欢迎体验 QuestNomen</span>
+                    <span id="demo-current-title-crumb" style="font-weight:600; color:var(--app-text);">Welcome to QuestNomen</span>
                   </div>
 
                   <div class="demo-top-actions">
-                    <button type="button" class="demo-badge-btn" id="demo-lock-btn" onclick="toggleDemoLock()" title="点击切换锁定/可编辑">
+                    <button type="button" class="demo-badge-btn" id="demo-lock-btn" onclick="toggleDemoLock()" title="Toggle Read-Only / Editable">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                      <span id="demo-lock-text">可编辑模式</span>
+                      <span id="demo-lock-text">Editable Mode</span>
                     </button>
 
-                    <button type="button" class="demo-badge-btn" onclick="toggleDemoSnapshots()" title="查看历史快照">
+                    <button type="button" class="demo-badge-btn" onclick="toggleDemoSnapshots()" title="View Snapshot History">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                      <span>快照 (3)</span>
+                      <span data-i18n="demo.btn.snapshots">Snapshots (3)</span>
                     </button>
                   </div>
                 </div>
@@ -1785,12 +1785,12 @@
                 <div class="demo-editor-body" id="demo-editor-content">
                   <!-- 默认文档 1：欢迎体验 -->
                   <div id="demo-doc-content-welcome">
-                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">✨ 欢迎体验 QuestNomen 本地知识库</h2>
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false" data-i18n="demo.welcome.h">✨ Welcome to QuestNomen Local Knowledge Base</h2>
 
-                    <div class="demo-callout">
+                    <div class="demo-callout" data-i18n-html="demo.welcome.callout">
                       <span>💡</span>
                       <div>
-                        <strong>真实交互演示区</strong>：你可以直接点击下方勾选清单、在正文中随意修改文字，或点击左侧文档与右上角「搜索 ⌘F」试用！
+                        <strong>Interactive Playground</strong>: Click to check checklist items below, edit text directly in the document, or switch docs in the sidebar and try "Search ⌘F" in the top bar!
                       </div>
                     </div>
 
@@ -1799,47 +1799,47 @@
                         <div class="demo-checkbox">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
-                        <span class="text">100% 本地优先（Local-First），数据绝不上云</span>
+                        <span class="text" data-i18n="demo.welcome.chk1">100% Local-First: Zero data uploaded to cloud</span>
                       </li>
                       <li class="demo-check-item checked" onclick="toggleDemoCheck(this)">
                         <div class="demo-checkbox">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
-                        <span class="text">Tauri 2 + Rust 原生极速冷启动，内存占用不足 50MB</span>
+                        <span class="text" data-i18n="demo.welcome.chk2">Tauri 2 + Rust native sub-second cold starts, &lt; 50MB memory footprint</span>
                       </li>
                       <li class="demo-check-item" onclick="toggleDemoCheck(this)">
                         <div class="demo-checkbox">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
-                        <span class="text">在当前段落直接打字输入，体验丝滑所见即所得排版</span>
+                        <span class="text" data-i18n="demo.welcome.chk3">Type directly in this block to experience smooth WYSIWYG editing</span>
                       </li>
                     </ul>
 
                     <div class="demo-code-wrapper">
                       <div class="demo-code-header">
-                        <span>main.rs (Rust 原生双梯队落盘防丢)</span>
+                        <span data-i18n="demo.welcome.code_hdr">main.rs (Rust Two-Tier Data Protection)</span>
                         <span style="color:var(--app-accent);">Rust</span>
                       </div>
-                      <div class="demo-code-content">// 原子化强制落盘与版本历史快照
+                      <div class="demo-code-content" data-i18n="demo.welcome.code">// Atomic flush to disk with version snapshots
 pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
     let tmp_path = path.with_extension("tmp");
-    fs::write(&tmp_path, content)?; // 先写临时落盘
-    fs::rename(&tmp_path, path)?;   // 原子重命名，杜绝断电损坏
-    history::create_snapshot(path)?; // 生成时间旅行快照
+    fs::write(&tmp_path, content)?; // Write to temp file first
+    fs::rename(&tmp_path, path)?;   // Atomic rename, preventing corruption
+    history::create_snapshot(path)?; // Create time-travel snapshot
     Ok(())
 }</div>
                     </div>
 
                     <div class="demo-slash-hint">
-                      <span>键入 <kbd>/</kbd> 随时唤出多级标题、代码块、数学公式与任务列表</span>
+                      <span data-i18n-html="demo.welcome.slash_hint">Type <kbd>/</kbd> anytime to insert headings, code blocks, math & task lists</span>
                     </div>
                   </div>
 
                   <!-- 文档 2：架构设计 -->
                   <div id="demo-doc-content-tauri" style="display:none;">
-                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">⚡ Tauri 2 + Rust 极简跨平台架构</h2>
-                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:16px;">
-                      彻底告别动辄打包 150MB、常驻占用 500MB 内存的臃肿 Electron 方案。QuestNomen 直接调用各操作系统原生 WebView 渲染，后端由高安全、高性能 Rust 原生代码接管。
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false" data-i18n="demo.tauri.h">⚡ Tauri 2 + Rust Minimalist Architecture</h2>
+                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:16px;" data-i18n="demo.tauri.p">
+                      Say goodbye to bloated Electron apps that weigh 150MB and swallow 500MB of RAM. QuestNomen leverages native platform WebViews powered by a secure, lightning-fast Rust backend.
                     </p>
                     <div class="demo-code-wrapper">
                       <div class="demo-code-header">
@@ -1858,23 +1858,23 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
 
                   <!-- 文档 3：数据安全 -->
                   <div id="demo-doc-content-security" style="display:none;">
-                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">🛡️ 双梯队数据防丢机制与版本快照</h2>
-                    <div class="demo-callout">
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false" data-i18n="demo.security.h">🛡️ Two-Tier Data Loss Prevention & Snapshots</h2>
+                    <div class="demo-callout" data-i18n-html="demo.security.callout">
                       <span>🛡️</span>
                       <div>
-                        <strong>时间旅行体系</strong>：即使在断电或误操作场景下，你的历史灵感也能从本地快照中秒级回退！
+                        <strong>Time Travel Engine</strong>: Even in sudden power outages or accidental deletions, your notes can be restored in seconds from local snapshots!
                       </div>
                     </div>
-                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:14px;">
-                      单篇文档最多在本地后台静默保留 30 个时间戳版本，点击右上角「快照」按钮即可随时查看和回溯。
+                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:14px;" data-i18n="demo.security.p">
+                      Silently retains up to 30 timestamped versions per document locally. Click the "Snapshots" button in the top right to inspect and roll back at any time.
                     </p>
                   </div>
 
                   <!-- 文档 4：新建草稿 -->
                   <div id="demo-doc-content-draft" style="display:none;">
-                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">📝 随手记与头脑风暴</h2>
-                    <p style="color:var(--app-text-muted); line-height:1.7;">
-                      在这里输入你的即时想法。QuestNomen 不会上传任何数据到云端服务器，纯文本掌控，安静、专注、高效。
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false" data-i18n="demo.draft.h">📝 Quick Notes & Brainstorming</h2>
+                    <p style="color:var(--app-text-muted); line-height:1.7;" data-i18n="demo.draft.p">
+                      Jot down fleeting ideas here. QuestNomen never sends your data to any cloud servers. Plaintext ownership — calm, focused, and ultra-fast.
                     </p>
                   </div>
                 </div>
@@ -1882,21 +1882,21 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
                 <!-- 历史快照抽屉面板 -->
                 <div class="demo-snapshot-drawer" id="demo-snapshot-drawer">
                   <div class="demo-snapshot-header">
-                    <span>本地版本历史 (Snapshots)</span>
+                    <span data-i18n="demo.drawer.header">Version Snapshots</span>
                     <button type="button" onclick="toggleDemoSnapshots()" style="background:none; border:none; color:var(--app-text-muted); cursor:pointer;">✕</button>
                   </div>
-                  <ul class="demo-snapshot-list">
-                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
-                      <div class="demo-snapshot-time">刚刚 · v3 (当前)</div>
-                      <div style="color:var(--app-text-muted);">更新了特性清单与代码高亮</div>
+                  <ul class="demo-snapshot-list" data-i18n-html="demo.drawer.list">
+                    <li class="demo-snapshot-item" onclick="alert('Rolled back to this snapshot (Demo)')">
+                      <div class="demo-snapshot-time">Just now · v3 (Current)</div>
+                      <div style="color:var(--app-text-muted);">Updated checklist items & code syntax</div>
                     </li>
-                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
-                      <div class="demo-snapshot-time">10 分钟前 · v2</div>
-                      <div style="color:var(--app-text-muted);">新建文档架构与本地存储说明</div>
+                    <li class="demo-snapshot-item" onclick="alert('Rolled back to this snapshot (Demo)')">
+                      <div class="demo-snapshot-time">10 mins ago · v2</div>
+                      <div style="color:var(--app-text-muted);">Added document architecture & storage docs</div>
                     </li>
-                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
-                      <div class="demo-snapshot-time">昨天 18:24 · v1</div>
-                      <div style="color:var(--app-text-muted);">初始化草稿文档</div>
+                    <li class="demo-snapshot-item" onclick="alert('Rolled back to this snapshot (Demo)')">
+                      <div class="demo-snapshot-time">Yesterday 18:24 · v1</div>
+                      <div style="color:var(--app-text-muted);">Initial draft creation</div>
                     </li>
                   </ul>
                 </div>
@@ -1906,25 +1906,25 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
                   <div class="demo-search-dialog" onclick="event.stopPropagation()">
                     <div class="demo-search-input-box">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--app-accent)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                      <input type="text" id="demo-search-input" class="demo-search-input" placeholder="输入关键字搜索文档或内容..." oninput="filterDemoSearch(this.value)">
+                      <input type="text" id="demo-search-input" class="demo-search-input" placeholder="Search titles or content..." oninput="filterDemoSearch(this.value)">
                       <kbd style="font-size:0.7rem; background:var(--app-item-hover); padding:2px 6px; border-radius:4px; color:var(--app-text-muted); cursor:pointer;" onclick="closeDemoSearch()">ESC</kbd>
                     </div>
                     <ul class="demo-search-results" id="demo-search-results">
                       <li class="demo-search-item selected" onclick="selectFromSearch('welcome')">
-                        <span>✨ 欢迎体验 QuestNomen</span>
-                        <span style="font-size:0.75rem; opacity:0.6;">入门指南</span>
+                        <span>✨ Welcome to QuestNomen</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">Getting Started</span>
                       </li>
                       <li class="demo-search-item" onclick="selectFromSearch('tauri')">
-                        <span>⚡ Tauri 2 原生轻量架构</span>
-                        <span style="font-size:0.75rem; opacity:0.6;">架构设计</span>
+                        <span>⚡ Tauri 2 Native Architecture</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">Architecture</span>
                       </li>
                       <li class="demo-search-item" onclick="selectFromSearch('security')">
-                        <span>🛡️ 双梯队数据防丢机制</span>
-                        <span style="font-size:0.75rem; opacity:0.6;">数据安全</span>
+                        <span>🛡️ Two-Tier Data Protection</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">Data Security</span>
                       </li>
                       <li class="demo-search-item" onclick="selectFromSearch('draft')">
-                        <span>📝 快速体验随手记</span>
-                        <span style="font-size:0.75rem; opacity:0.6;">草稿</span>
+                        <span>📝 Quick Draft Notes</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">Draft</span>
                       </li>
                     </ul>
                   </div>
@@ -2366,7 +2366,34 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
       "footer.links.repo": "GitHub 仓库",
       "footer.links.releases": "版本发布记录",
       "footer.links.issues": "意见与反馈 (Issues)",
-      "footer.license": "QuestNomen 采用 <a href=\"https://github.com/oksite/QuestNomen/blob/main/LICENSE\" target=\"_blank\" style=\"color:var(--text-muted);\">木兰宽松许可证 (MulanPSL-2.0)</a> 开源 · Designed for independent thinkers."
+      "footer.license": "QuestNomen 采用 <a href=\"https://github.com/oksite/QuestNomen/blob/main/LICENSE\" target=\"_blank\" style=\"color:var(--text-muted);\">木兰宽松许可证 (MulanPSL-2.0)</a> 开源 · Designed for independent thinkers.",
+      "demo.new_doc": "新建文档",
+      "demo.group.getting_started": "快速入门",
+      "demo.doc.welcome": "欢迎体验 QuestNomen",
+      "demo.doc.tauri": "Tauri 2 原生轻量架构",
+      "demo.doc.security": "双梯队数据防丢机制",
+      "demo.group.recent": "最近编辑",
+      "demo.doc.draft": "快速体验随手记",
+      "demo.crumb.root": "知识库",
+      "demo.btn.snapshots": "快照 (3)",
+      "demo.welcome.h": "✨ 欢迎体验 QuestNomen 本地知识库",
+      "demo.welcome.callout": "<span>💡</span><div><strong>真实交互演示区</strong>：你可以直接点击下方勾选清单、在正文中随意修改文字，或点击左侧文档与右上角「搜索 ⌘F」试用！</div>",
+      "demo.welcome.chk1": "100% 本地优先（Local-First），数据绝不上云",
+      "demo.welcome.chk2": "Tauri 2 + Rust 原生极速冷启动，内存占用不足 50MB",
+      "demo.welcome.chk3": "在当前段落直接打字输入，体验丝滑所见即所得排版",
+      "demo.welcome.code_hdr": "main.rs (Rust 原生双梯队落盘防丢)",
+      "demo.welcome.slash_hint": "键入 <kbd>/</kbd> 随时唤出多级标题、代码块、数学公式与任务列表",
+      "demo.welcome.slash_hint": "Type <kbd>/</kbd> anytime to insert headings, code blocks, math & task lists",
+      "demo.welcome.code": "// 原子化强制落盘与版本历史快照\npub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {\n    let tmp_path = path.with_extension(\"tmp\");\n    fs::write(&tmp_path, content)?; // 先写临时落盘\n    fs::rename(&tmp_path, path)?;   // 原子重命名，杜绝断电损坏\n    history::create_snapshot(path)?; // 生成时间旅行快照\n    Ok(())\n}",
+      "demo.tauri.h": "⚡ Tauri 2 + Rust 极简跨平台架构",
+      "demo.tauri.p": "彻底告别动辄打包 150MB、常驻占用 500MB 内存的臃肿 Electron 方案。QuestNomen 直接调用各操作系统原生 WebView 渲染，后端由高安全、高性能 Rust 原生代码接管。",
+      "demo.security.h": "🛡️ 双梯队数据防丢机制与版本快照",
+      "demo.security.callout": "<span>🛡️</span><div><strong>时间旅行体系</strong>：即使在断电或误操作场景下，你的历史灵感也能从本地快照中秒级回退！</div>",
+      "demo.security.p": "单篇文档最多在本地后台静默保留 30 个时间戳版本，点击右上角「快照」按钮即可随时查看和回溯。",
+      "demo.draft.h": "📝 随手记与头脑风暴",
+      "demo.draft.p": "在这里输入你的即时想法。QuestNomen 不会上传任何数据到云端服务器，纯文本掌控，安静、专注、高效。",
+      "demo.drawer.header": "本地版本历史 (Snapshots)",
+      "demo.drawer.list": "<li class=\"demo-snapshot-item\" onclick=\"alert('已回滚至此历史快照 (演示)')\">\n      <div class=\"demo-snapshot-time\">刚刚 · v3 (当前)</div>\n      <div style=\"color:var(--app-text-muted);\">更新了特性清单与代码高亮</div>\n    </li>\n    <li class=\"demo-snapshot-item\" onclick=\"alert('已回滚至此历史快照 (演示)')\">\n      <div class=\"demo-snapshot-time\">10 分钟前 · v2</div>\n      <div style=\"color:var(--app-text-muted);\">新建文档架构与本地存储说明</div>\n    </li>\n    <li class=\"demo-snapshot-item\" onclick=\"alert('已回滚至此历史快照 (演示)')\">\n      <div class=\"demo-snapshot-time\">昨天 18:24 · v1</div>\n      <div style=\"color:var(--app-text-muted);\">初始化草稿文档</div>\n    </li>"
 },
     en: {
       "meta.title": "QuestNomen - Local-First Markdown Desktop Knowledge Base | Block-Style & Pure Ownership",
@@ -2471,7 +2498,33 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
       "footer.links.repo": "GitHub Repository",
       "footer.links.releases": "Release Notes",
       "footer.links.issues": "Issues & Feedback",
-      "footer.license": "QuestNomen is open source under the <a href=\"https://github.com/oksite/QuestNomen/blob/main/LICENSE\" target=\"_blank\" style=\"color:var(--text-muted);\">Mulan Permissive Software License (MulanPSL-2.0)</a> · Designed for independent thinkers."
+      "footer.license": "QuestNomen is open source under the <a href=\"https://github.com/oksite/QuestNomen/blob/main/LICENSE\" target=\"_blank\" style=\"color:var(--text-muted);\">Mulan Permissive Software License (MulanPSL-2.0)</a> · Designed for independent thinkers.",
+      "demo.new_doc": "New Doc",
+      "demo.group.getting_started": "Getting Started",
+      "demo.doc.welcome": "Welcome to QuestNomen",
+      "demo.doc.tauri": "Tauri 2 Native Architecture",
+      "demo.doc.security": "Two-Tier Data Protection",
+      "demo.group.recent": "Recent Drafts",
+      "demo.doc.draft": "Quick Draft Notes",
+      "demo.crumb.root": "Vault",
+      "demo.btn.snapshots": "Snapshots (3)",
+      "demo.welcome.h": "✨ Welcome to QuestNomen Local Knowledge Base",
+      "demo.welcome.callout": "<span>💡</span><div><strong>Interactive Playground</strong>: Click to check checklist items below, edit text directly in the document, or switch docs in the sidebar and try \"Search ⌘F\" in the top bar!</div>",
+      "demo.welcome.chk1": "100% Local-First: Zero data uploaded to cloud",
+      "demo.welcome.chk2": "Tauri 2 + Rust native sub-second cold starts, < 50MB memory footprint",
+      "demo.welcome.chk3": "Type directly in this block to experience smooth WYSIWYG editing",
+      "demo.welcome.code_hdr": "main.rs (Rust Two-Tier Data Protection)",
+      "demo.welcome.slash_hint": "键入 <kbd>/</kbd> 随时唤出多级标题、代码块、数学公式与任务列表",
+      "demo.welcome.code": "// Atomic flush to disk with version snapshots\npub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {\n    let tmp_path = path.with_extension(\"tmp\");\n    fs::write(&tmp_path, content)?; // Write to temp file first\n    fs::rename(&tmp_path, path)?;   // Atomic rename, preventing corruption\n    history::create_snapshot(path)?; // Create time-travel snapshot\n    Ok(())\n}",
+      "demo.tauri.h": "⚡ Tauri 2 + Rust Minimalist Architecture",
+      "demo.tauri.p": "Say goodbye to bloated Electron apps that weigh 150MB and swallow 500MB of RAM. QuestNomen leverages native platform WebViews powered by a secure, lightning-fast Rust backend.",
+      "demo.security.h": "🛡️ Two-Tier Data Loss Prevention & Snapshots",
+      "demo.security.callout": "<span>🛡️</span><div><strong>Time Travel Engine</strong>: Even in sudden power outages or accidental deletions, your notes can be restored in seconds from local snapshots!</div>",
+      "demo.security.p": "Silently retains up to 30 timestamped versions per document locally. Click the \"Snapshots\" button in the top right to inspect and roll back at any time.",
+      "demo.draft.h": "📝 Quick Notes & Brainstorming",
+      "demo.draft.p": "Jot down fleeting ideas here. QuestNomen never sends your data to any cloud servers. Plaintext ownership — calm, focused, and ultra-fast.",
+      "demo.drawer.header": "Version Snapshots",
+      "demo.drawer.list": "<li class=\"demo-snapshot-item\" onclick=\"alert('Rolled back to this snapshot (Demo)')\">\n      <div class=\"demo-snapshot-time\">Just now · v3 (Current)</div>\n      <div style=\"color:var(--app-text-muted);\">Updated checklist items & code syntax</div>\n    </li>\n    <li class=\"demo-snapshot-item\" onclick=\"alert('Rolled back to this snapshot (Demo)')\">\n      <div class=\"demo-snapshot-time\">10 mins ago · v2</div>\n      <div style=\"color:var(--app-text-muted);\">Added document architecture & storage docs</div>\n    </li>\n    <li class=\"demo-snapshot-item\" onclick=\"alert('Rolled back to this snapshot (Demo)')\">\n      <div class=\"demo-snapshot-time\">Yesterday 18:24 · v1</div>\n      <div style=\"color:var(--app-text-muted);\">Initial draft creation</div>\n    </li>"
 }
   };
 
