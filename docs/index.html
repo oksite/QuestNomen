@@ -5,7 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QuestNomen - 本地优先的极简 Markdown 桌面知识库</title>
   <meta name="description" content="QuestNomen 是一款基于 Tauri 2、Next.js 15 与 Rust 构建的极简、安全、本地优先 Markdown 桌面知识库。无需账号、无需云端，纯标准 .md 存储，内置双梯队防丢与代码高亮。">
-  <meta name="keywords" content="QuestNomen, Markdown 编辑器, 本地优先, Local-First, Tauri 2, 知识库, 笔记软件, BlockNote">
+  <meta name="keywords" content="QuestNomen, Markdown 编辑器, 本地优先, Local-First, Tauri 2, 知识库, 笔记软件, BlockNote, 开源笔记">
+  <meta name="author" content="oksite">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://oksite.github.io/QuestNomen/">
+
+  <!-- Open Graph 社交分享卡片协议 (WeChat, Discord, Telegram, Facebook, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuestNomen">
+  <meta property="og:title" content="QuestNomen - 本地优先的极简 Markdown 桌面知识库">
+  <meta property="og:description" content="无需账号、无需云端。基于 Tauri 2 与 Rust 构建的跨平台极简 Markdown 桌面知识库，纯文本本地存储，内置双梯队数据防丢机制。">
+  <meta property="og:url" content="https://oksite.github.io/QuestNomen/">
+  <meta property="og:image" content="https://oksite.github.io/QuestNomen/img/dark.jpg">
+  <meta property="og:image:alt" content="QuestNomen 软件界面预览">
+
+  <!-- Twitter / X Card 协议 -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuestNomen - 本地优先的极简 Markdown 桌面知识库">
+  <meta name="twitter:description" content="基于 Tauri 2 + Rust 构建的本地优先极简桌面知识库，纯标准 .md 存储，毫秒级冷启动。">
+  <meta name="twitter:image" content="https://oksite.github.io/QuestNomen/img/dark.jpg">
+
+  <!-- Schema.org 结构化数据 (Google 搜索富文本摘要与软件索引卡) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuestNomen",
+        "operatingSystem": "macOS 11+, Windows 10/11",
+        "applicationCategory": "ProductivityApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "基于 Tauri 2 与 Rust 构建的极简、安全、本地优先 Markdown 桌面知识库，纯标准 .md 物理存储，内置双梯队防丢快照体系。",
+        "downloadUrl": "https://github.com/oksite/QuestNomen/releases",
+        "softwareVersion": "2.0.1",
+        "license": "https://github.com/oksite/QuestNomen/blob/main/LICENSE"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "macOS 首次打开提示“无法验证开发者”或“已损坏”如何解决？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuestNomen 属于纯净开源软件，未向苹果官方购买高昂年费商业证书。可通过系统设置 -> 隐私与安全性 -> 点击【仍要打开】放行；或在终端中运行：sudo xattr -rd com.apple.quarantine /Applications/QuestNomen.app 一秒彻底解锁。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我的笔记和知识库究竟保存在哪里？如何自由备份？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "所有的文档均 100% 保存在您本地电脑的实际物理磁盘中（默认位于系统的 Documents/QuestNomen/ 目录下）。文档均为标准的纯文本 .md，您可以随时使用 VS Code、Obsidian 打开或直接打包压缩备份。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如果我想在多台电脑间同步笔记，应该怎么做？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "因为 QuestNomen 采用标准纯文本与目录树存储，您可以任意搭配自己喜欢的同步方案：直接将整个知识库文件夹建在 iCloud Drive、OneDrive、Dropbox 内，或在知识库目录执行 git init 推送到 GitHub 实现代码级追溯同步。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "软件未来会收费、商业变现或转为云端订阅吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuestNomen 坚定践行“本地优先 (Local-First)”的设计哲学，采用木兰宽松许可证 (MulanPSL-2.0) 完全开源。核心桌面端功能永久保持离线可用，绝不强制注册账号，绝无商业隐私追踪。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
@@ -274,7 +353,7 @@
       color: #6b7280;
     }
 
-    /* 软件窗口预览区 */
+    /* 软件窗口交互演示区 (Interactive Demo App) */
     .preview-section {
       margin-top: 50px;
       margin-bottom: 110px;
@@ -349,14 +428,521 @@
       position: relative;
       background: #111217;
       overflow: hidden;
-      min-height: 480px;
+      min-height: 560px;
     }
 
-    .window-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: opacity 0.3s ease;
+    /* 交互式工作区组件体系 */
+    .demo-app {
+      display: flex;
+      height: 570px;
+      position: relative;
+      background-color: var(--app-bg);
+      color: var(--app-text);
+      font-size: 0.92rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      text-align: left;
+    }
+
+    .demo-app.theme-dark {
+      --app-bg: #111217;
+      --app-sidebar-bg: #090a0e;
+      --app-sidebar-border: rgba(255, 255, 255, 0.07);
+      --app-text: #f3f4f6;
+      --app-text-muted: #8e95a5;
+      --app-item-hover: rgba(255, 255, 255, 0.06);
+      --app-item-active: rgba(191, 236, 96, 0.15);
+      --app-accent: #BFEC60;
+      --app-border: rgba(255, 255, 255, 0.08);
+      --app-code-bg: #090a0f;
+      --app-callout-bg: rgba(191, 236, 96, 0.08);
+      --app-callout-border: rgba(191, 236, 96, 0.25);
+      --app-modal-bg: #161720;
+      --app-modal-border: rgba(255, 255, 255, 0.14);
+      --app-badge-bg: rgba(255, 255, 255, 0.06);
+      --app-status-bar-bg: #0a0b0e;
+    }
+
+    .demo-app.theme-light {
+      --app-bg: #ffffff;
+      --app-sidebar-bg: #f8fafc;
+      --app-sidebar-border: rgba(0, 0, 0, 0.08);
+      --app-text: #1e293b;
+      --app-text-muted: #64748b;
+      --app-item-hover: rgba(0, 0, 0, 0.04);
+      --app-item-active: rgba(132, 204, 22, 0.18);
+      --app-accent: #65a30d;
+      --app-border: rgba(0, 0, 0, 0.08);
+      --app-code-bg: #f1f5f9;
+      --app-callout-bg: rgba(132, 204, 22, 0.1);
+      --app-callout-border: rgba(132, 204, 22, 0.3);
+      --app-modal-bg: #ffffff;
+      --app-modal-border: rgba(0, 0, 0, 0.12);
+      --app-badge-bg: rgba(0, 0, 0, 0.06);
+      --app-status-bar-bg: #f1f5f9;
+    }
+
+    /* 侧边栏 */
+    .demo-sidebar {
+      width: 240px;
+      background-color: var(--app-sidebar-bg);
+      border-right: 1px solid var(--app-sidebar-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .demo-sidebar-actions {
+      padding: 14px 12px 8px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .demo-btn-new-doc {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--app-item-hover);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      color: var(--app-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-btn-new-doc:hover {
+      background: var(--app-item-active);
+      border-color: var(--app-accent);
+      color: var(--app-accent);
+    }
+
+    .demo-btn-search {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--app-item-hover);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      color: var(--app-text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .demo-btn-search:hover {
+      color: var(--app-text);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .demo-tree {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 10px;
+      list-style: none;
+    }
+
+    .demo-tree-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--app-text-muted);
+      padding: 10px 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-doc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--app-text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+      user-select: none;
+    }
+
+    .demo-doc-item:hover {
+      background-color: var(--app-item-hover);
+      color: var(--app-text);
+    }
+
+    .demo-doc-item.active {
+      background-color: var(--app-item-active);
+      color: var(--app-accent);
+      font-weight: 600;
+    }
+
+    .demo-doc-icon {
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .demo-doc-title {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .demo-sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--app-sidebar-border);
+      font-size: 0.72rem;
+      color: var(--app-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--app-status-bar-bg);
+    }
+
+    .demo-storage-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .demo-storage-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+      flex-shrink: 0;
+    }
+
+    /* 编辑器主舞台 */
+    .demo-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--app-bg);
+      position: relative;
+    }
+
+    .demo-top-bar {
+      height: 48px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .demo-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--app-text-muted);
+    }
+
+    .demo-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      background: var(--app-badge-bg);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--app-text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-badge-btn:hover {
+      color: var(--app-text);
+      background: var(--app-item-hover);
+    }
+
+    .demo-badge-btn.locked {
+      color: #f59e0b;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    /* 编辑器正文体 */
+    .demo-editor-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px 36px;
+      text-align: left;
+    }
+
+    .demo-editable-heading {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--app-text);
+      outline: none;
+      line-height: 1.3;
+    }
+
+    .demo-callout {
+      background: var(--app-callout-bg);
+      border-left: 3px solid var(--app-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--app-text);
+    }
+
+    .demo-checklist {
+      list-style: none;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+      color: var(--app-text);
+    }
+
+    .demo-checkbox {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1.5px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      background: rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .demo-check-item.checked .demo-checkbox {
+      background: var(--app-accent);
+      border-color: var(--app-accent);
+      color: #0d1203;
+    }
+
+    .demo-check-item.checked span.text {
+      text-decoration: line-through;
+      color: var(--app-text-muted);
+    }
+
+    .demo-code-wrapper {
+      background: var(--app-code-bg);
+      border: 1px solid var(--app-border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .demo-code-header {
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--app-text-muted);
+      font-family: ui-monospace, monospace;
+    }
+
+    .demo-code-content {
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #BFEC60;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .demo-app.theme-light .demo-code-content {
+      color: #0284c7;
+    }
+
+    .demo-slash-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--app-text-muted);
+      background: var(--app-badge-bg);
+      border: 1px dashed var(--app-border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      user-select: none;
+      margin-top: 6px;
+    }
+
+    .demo-slash-hint kbd {
+      background: var(--app-item-hover);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: var(--app-accent);
+    }
+
+    /* 全局搜索弹窗仿真 */
+    .demo-search-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 50px;
+      z-index: 50;
+    }
+
+    .demo-search-overlay.active {
+      display: flex;
+    }
+
+    .demo-search-dialog {
+      width: 480px;
+      background: var(--app-modal-bg);
+      border: 1px solid var(--app-modal-border);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .demo-search-input-box {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--app-border);
+    }
+
+    .demo-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--app-text);
+      font-family: inherit;
+    }
+
+    .demo-search-results {
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 8px;
+      list-style: none;
+    }
+
+    .demo-search-item {
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--app-text);
+      transition: background 0.1s ease;
+    }
+
+    .demo-search-item:hover, .demo-search-item.selected {
+      background: var(--app-item-active);
+      color: var(--app-accent);
+    }
+
+    /* 历史快照抽屉面板 */
+    .demo-snapshot-drawer {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      bottom: 0;
+      width: 270px;
+      background: var(--app-sidebar-bg);
+      border-left: 1px solid var(--app-border);
+      display: none;
+      flex-direction: column;
+      z-index: 20;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+      text-align: left;
+    }
+
+    .demo-snapshot-drawer.active {
+      display: flex;
+    }
+
+    .demo-snapshot-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--app-text);
+    }
+
+    .demo-snapshot-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      list-style: none;
+    }
+
+    .demo-snapshot-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--app-card-bg);
+      border: 1px solid var(--app-border);
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-snapshot-item:hover {
+      border-color: var(--app-accent);
+    }
+
+    .demo-snapshot-time {
+      font-weight: 600;
+      color: var(--app-accent);
+      margin-bottom: 3px;
     }
 
     /* 特性卖点网格 */
@@ -1001,6 +1587,12 @@
       .nav-links { display: none; }
       .steps-flow { grid-template-columns: 1fr; }
       .mac-fix-header { flex-direction: column; }
+      .demo-sidebar { width: 180px; }
+      .demo-editor-body { padding: 18px 20px; }
+      .demo-search-dialog { width: 90%; }
+    }
+    @media (max-width: 640px) {
+      .demo-sidebar { display: none; }
     }
   </style>
 </head>
@@ -1086,7 +1678,229 @@
             <div class="window-title">QuestNomen - 本地文档编辑与知识管理</div>
           </div>
           <div class="window-content">
-            <img id="preview-img" src="img/dark.jpg" alt="QuestNomen 软件界面预览" class="window-img">
+            <!-- 真实可交互的 QuestNomen 体验区 -->
+            <div id="demo-app-root" class="demo-app theme-dark">
+              <!-- 侧边栏 -->
+              <aside class="demo-sidebar">
+                <div class="demo-sidebar-actions">
+                  <button type="button" class="demo-btn-new-doc" onclick="createNewDemoDoc()" title="新建临时文档">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>新建文档</span>
+                  </button>
+                  <button type="button" class="demo-btn-search" onclick="openDemoSearch()" title="全局搜索 (⌘F)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  </button>
+                </div>
+
+                <ul class="demo-tree">
+                  <li class="demo-tree-group-title">
+                    <span>快速入门</span>
+                    <span style="font-size:0.68rem; opacity:0.6;">3</span>
+                  </li>
+                  <li class="demo-doc-item active" id="demo-nav-welcome" onclick="selectDemoDoc('welcome')">
+                    <span class="demo-doc-icon">✨</span>
+                    <span class="demo-doc-title">欢迎体验 QuestNomen</span>
+                  </li>
+                  <li class="demo-doc-item" id="demo-nav-tauri" onclick="selectDemoDoc('tauri')">
+                    <span class="demo-doc-icon">⚡</span>
+                    <span class="demo-doc-title">Tauri 2 原生轻量架构</span>
+                  </li>
+                  <li class="demo-doc-item" id="demo-nav-security" onclick="selectDemoDoc('security')">
+                    <span class="demo-doc-icon">🛡️</span>
+                    <span class="demo-doc-title">双梯队数据防丢机制</span>
+                  </li>
+
+                  <li class="demo-tree-group-title" style="margin-top:8px;">
+                    <span>最近编辑</span>
+                  </li>
+                  <li class="demo-doc-item" id="demo-nav-draft" onclick="selectDemoDoc('draft')">
+                    <span class="demo-doc-icon">📝</span>
+                    <span class="demo-doc-title">快速体验随手记</span>
+                  </li>
+                </ul>
+
+                <div class="demo-sidebar-footer">
+                  <div class="demo-storage-pill" title="本地安全存储路径">
+                    <span class="demo-storage-dot"></span>
+                    <span>Documents/QuestNomen</span>
+                  </div>
+                  <span style="font-size:0.7rem; opacity:0.7;">v2.0</span>
+                </div>
+              </aside>
+
+              <!-- 编辑器主体 -->
+              <main class="demo-stage">
+                <!-- 顶栏控制 -->
+                <div class="demo-top-bar">
+                  <div class="demo-breadcrumb">
+                    <span style="opacity:0.6;">知识库</span>
+                    <span style="opacity:0.4;">/</span>
+                    <span id="demo-current-title-crumb" style="font-weight:600; color:var(--app-text);">欢迎体验 QuestNomen</span>
+                  </div>
+
+                  <div class="demo-top-actions">
+                    <button type="button" class="demo-badge-btn" id="demo-lock-btn" onclick="toggleDemoLock()" title="点击切换锁定/可编辑">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      <span id="demo-lock-text">可编辑模式</span>
+                    </button>
+
+                    <button type="button" class="demo-badge-btn" onclick="toggleDemoSnapshots()" title="查看历史快照">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <span>快照 (3)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 正文内容容器 -->
+                <div class="demo-editor-body" id="demo-editor-content">
+                  <!-- 默认文档 1：欢迎体验 -->
+                  <div id="demo-doc-content-welcome">
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">✨ 欢迎体验 QuestNomen 本地知识库</h2>
+
+                    <div class="demo-callout">
+                      <span>💡</span>
+                      <div>
+                        <strong>真实交互演示区</strong>：你可以直接点击下方勾选清单、在正文中随意修改文字，或点击左侧文档与右上角「搜索 ⌘F」试用！
+                      </div>
+                    </div>
+
+                    <ul class="demo-checklist">
+                      <li class="demo-check-item checked" onclick="toggleDemoCheck(this)">
+                        <div class="demo-checkbox">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span class="text">100% 本地优先（Local-First），数据绝不上云</span>
+                      </li>
+                      <li class="demo-check-item checked" onclick="toggleDemoCheck(this)">
+                        <div class="demo-checkbox">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span class="text">Tauri 2 + Rust 原生极速冷启动，内存占用不足 50MB</span>
+                      </li>
+                      <li class="demo-check-item" onclick="toggleDemoCheck(this)">
+                        <div class="demo-checkbox">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span class="text">在当前段落直接打字输入，体验丝滑所见即所得排版</span>
+                      </li>
+                    </ul>
+
+                    <div class="demo-code-wrapper">
+                      <div class="demo-code-header">
+                        <span>main.rs (Rust 原生双梯队落盘防丢)</span>
+                        <span style="color:var(--app-accent);">Rust</span>
+                      </div>
+                      <div class="demo-code-content">// 原子化强制落盘与版本历史快照
+pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
+    let tmp_path = path.with_extension("tmp");
+    fs::write(&tmp_path, content)?; // 先写临时落盘
+    fs::rename(&tmp_path, path)?;   // 原子重命名，杜绝断电损坏
+    history::create_snapshot(path)?; // 生成时间旅行快照
+    Ok(())
+}</div>
+                    </div>
+
+                    <div class="demo-slash-hint">
+                      <span>键入 <kbd>/</kbd> 随时唤出多级标题、代码块、数学公式与任务列表</span>
+                    </div>
+                  </div>
+
+                  <!-- 文档 2：架构设计 -->
+                  <div id="demo-doc-content-tauri" style="display:none;">
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">⚡ Tauri 2 + Rust 极简跨平台架构</h2>
+                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:16px;">
+                      彻底告别动辄打包 150MB、常驻占用 500MB 内存的臃肿 Electron 方案。QuestNomen 直接调用各操作系统原生 WebView 渲染，后端由高安全、高性能 Rust 原生代码接管。
+                    </p>
+                    <div class="demo-code-wrapper">
+                      <div class="demo-code-header">
+                        <span>tauri.conf.json</span>
+                        <span style="color:var(--app-accent);">JSON</span>
+                      </div>
+                      <div class="demo-code-content">{
+  "productName": "QuestNomen",
+  "version": "2.0.1",
+  "app": {
+    "windows": [{ "title": "QuestNomen", "transparent": true }]
+  }
+}</div>
+                    </div>
+                  </div>
+
+                  <!-- 文档 3：数据安全 -->
+                  <div id="demo-doc-content-security" style="display:none;">
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">🛡️ 双梯队数据防丢机制与版本快照</h2>
+                    <div class="demo-callout">
+                      <span>🛡️</span>
+                      <div>
+                        <strong>时间旅行体系</strong>：即使在断电或误操作场景下，你的历史灵感也能从本地快照中秒级回退！
+                      </div>
+                    </div>
+                    <p style="color:var(--app-text-muted); line-height:1.7; margin-bottom:14px;">
+                      单篇文档最多在本地后台静默保留 30 个时间戳版本，点击右上角「快照」按钮即可随时查看和回溯。
+                    </p>
+                  </div>
+
+                  <!-- 文档 4：新建草稿 -->
+                  <div id="demo-doc-content-draft" style="display:none;">
+                    <h2 class="demo-editable-heading" contenteditable="true" spellcheck="false">📝 随手记与头脑风暴</h2>
+                    <p style="color:var(--app-text-muted); line-height:1.7;">
+                      在这里输入你的即时想法。QuestNomen 不会上传任何数据到云端服务器，纯文本掌控，安静、专注、高效。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 历史快照抽屉面板 -->
+                <div class="demo-snapshot-drawer" id="demo-snapshot-drawer">
+                  <div class="demo-snapshot-header">
+                    <span>本地版本历史 (Snapshots)</span>
+                    <button type="button" onclick="toggleDemoSnapshots()" style="background:none; border:none; color:var(--app-text-muted); cursor:pointer;">✕</button>
+                  </div>
+                  <ul class="demo-snapshot-list">
+                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
+                      <div class="demo-snapshot-time">刚刚 · v3 (当前)</div>
+                      <div style="color:var(--app-text-muted);">更新了特性清单与代码高亮</div>
+                    </li>
+                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
+                      <div class="demo-snapshot-time">10 分钟前 · v2</div>
+                      <div style="color:var(--app-text-muted);">新建文档架构与本地存储说明</div>
+                    </li>
+                    <li class="demo-snapshot-item" onclick="alert('已回滚至此历史快照 (演示)')">
+                      <div class="demo-snapshot-time">昨天 18:24 · v1</div>
+                      <div style="color:var(--app-text-muted);">初始化草稿文档</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 全局搜索弹窗 (⌘F) -->
+                <div class="demo-search-overlay" id="demo-search-overlay" onclick="handleSearchOverlayClick(event)">
+                  <div class="demo-search-dialog" onclick="event.stopPropagation()">
+                    <div class="demo-search-input-box">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--app-accent)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                      <input type="text" id="demo-search-input" class="demo-search-input" placeholder="输入关键字搜索文档或内容..." oninput="filterDemoSearch(this.value)">
+                      <kbd style="font-size:0.7rem; background:var(--app-item-hover); padding:2px 6px; border-radius:4px; color:var(--app-text-muted); cursor:pointer;" onclick="closeDemoSearch()">ESC</kbd>
+                    </div>
+                    <ul class="demo-search-results" id="demo-search-results">
+                      <li class="demo-search-item selected" onclick="selectFromSearch('welcome')">
+                        <span>✨ 欢迎体验 QuestNomen</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">入门指南</span>
+                      </li>
+                      <li class="demo-search-item" onclick="selectFromSearch('tauri')">
+                        <span>⚡ Tauri 2 原生轻量架构</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">架构设计</span>
+                      </li>
+                      <li class="demo-search-item" onclick="selectFromSearch('security')">
+                        <span>🛡️ 双梯队数据防丢机制</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">数据安全</span>
+                      </li>
+                      <li class="demo-search-item" onclick="selectFromSearch('draft')">
+                        <span>📝 快速体验随手记</span>
+                        <span style="font-size:0.75rem; opacity:0.6;">草稿</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </main>
+            </div>
           </div>
         </div>
       </div>
@@ -1448,22 +2262,174 @@
   </footer>
 
   <script>
-    // 切换暗色 / 亮色主题预览截图
+    // 切换暗色 / 亮色主题，联动真实工作区变色
     function switchTheme(theme) {
-      const img = document.getElementById('preview-img');
       const tabDark = document.getElementById('tab-dark');
       const tabLight = document.getElementById('tab-light');
+      const appRoot = document.getElementById('demo-app-root');
 
       if (theme === 'dark') {
-        img.src = 'img/dark.jpg';
+        if (appRoot) {
+          appRoot.classList.remove('theme-light');
+          appRoot.classList.add('theme-dark');
+        }
         tabDark.classList.add('active');
         tabLight.classList.remove('active');
       } else {
-        img.src = 'img/light.jpg';
+        if (appRoot) {
+          appRoot.classList.remove('theme-dark');
+          appRoot.classList.add('theme-light');
+        }
         tabLight.classList.add('active');
         tabDark.classList.remove('active');
       }
     }
+
+    // 交互式 Demo 文档切换
+    const docTitles = {
+      welcome: '欢迎体验 QuestNomen',
+      tauri: 'Tauri 2 原生轻量架构',
+      security: '双梯队数据防丢机制',
+      draft: '快速体验随手记'
+    };
+
+    function selectDemoDoc(docId) {
+      // 1. 更新侧边栏高亮
+      document.querySelectorAll('.demo-doc-item').forEach(el => el.classList.remove('active'));
+      const activeNav = document.getElementById('demo-nav-' + docId);
+      if (activeNav) activeNav.classList.add('active');
+
+      // 2. 更新面包屑
+      const crumb = document.getElementById('demo-current-title-crumb');
+      if (crumb && docTitles[docId]) {
+        crumb.textContent = docTitles[docId];
+      }
+
+      // 3. 切换文档内容体
+      const docIds = ['welcome', 'tauri', 'security', 'draft'];
+      docIds.forEach(id => {
+        const contentEl = document.getElementById('demo-doc-content-' + id);
+        if (contentEl) {
+          contentEl.style.display = (id === docId) ? 'block' : 'none';
+        }
+      });
+
+      // 4. 关闭快照抽屉
+      const drawer = document.getElementById('demo-snapshot-drawer');
+      if (drawer) drawer.classList.remove('active');
+    }
+
+    // 切换文档锁定模式
+    let isDemoLocked = false;
+    function toggleDemoLock() {
+      isDemoLocked = !isDemoLocked;
+      const btn = document.getElementById('demo-lock-btn');
+      const text = document.getElementById('demo-lock-text');
+      const headings = document.querySelectorAll('.demo-editable-heading');
+
+      if (isDemoLocked) {
+        btn.classList.add('locked');
+        text.textContent = '🔒 只读锁定';
+        headings.forEach(h => h.setAttribute('contenteditable', 'false'));
+      } else {
+        btn.classList.remove('locked');
+        text.textContent = '可编辑模式';
+        headings.forEach(h => h.setAttribute('contenteditable', 'true'));
+      }
+    }
+
+    // 切换快照历史抽屉
+    function toggleDemoSnapshots() {
+      const drawer = document.getElementById('demo-snapshot-drawer');
+      if (drawer) {
+        drawer.classList.toggle('active');
+      }
+    }
+
+    // 全局搜索弹窗控制
+    function openDemoSearch() {
+      const overlay = document.getElementById('demo-search-overlay');
+      const input = document.getElementById('demo-search-input');
+      if (overlay) {
+        overlay.classList.add('active');
+        if (input) {
+          input.value = '';
+          filterDemoSearch('');
+          setTimeout(() => input.focus(), 50);
+        }
+      }
+    }
+
+    function closeDemoSearch() {
+      const overlay = document.getElementById('demo-search-overlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    function handleSearchOverlayClick(e) {
+      if (e.target.id === 'demo-search-overlay') {
+        closeDemoSearch();
+      }
+    }
+
+    function filterDemoSearch(query) {
+      const q = query.trim().toLowerCase();
+      const list = document.getElementById('demo-search-results');
+      if (!list) return;
+
+      const items = [
+        { id: 'welcome', title: '✨ 欢迎体验 QuestNomen', group: '入门指南' },
+        { id: 'tauri', title: '⚡ Tauri 2 原生轻量架构', group: '架构设计' },
+        { id: 'security', title: '🛡️ 双梯队数据防丢机制', group: '数据安全' },
+        { id: 'draft', title: '📝 快速体验随手记', group: '草稿' }
+      ];
+
+      const filtered = items.filter(it => it.title.toLowerCase().includes(q) || it.group.toLowerCase().includes(q));
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<li style="padding:14px; text-align:center; color:var(--app-text-muted); font-size:0.85rem;">未找到匹配文档</li>';
+      } else {
+        list.innerHTML = filtered.map((it, idx) => `
+          <li class="demo-search-item ${idx === 0 ? 'selected' : ''}" onclick="selectFromSearch('${it.id}')">
+            <span>${it.title}</span>
+            <span style="font-size:0.75rem; opacity:0.6;">${it.group}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    function selectFromSearch(docId) {
+      closeDemoSearch();
+      selectDemoDoc(docId);
+    }
+
+    // 新建文档交互
+    function createNewDemoDoc() {
+      selectDemoDoc('draft');
+      const heading = document.querySelector('#demo-doc-content-draft .demo-editable-heading');
+      if (heading) {
+        setTimeout(() => heading.focus(), 50);
+      }
+    }
+
+    // 待办复选框勾选交互
+    function toggleDemoCheck(item) {
+      item.classList.toggle('checked');
+    }
+
+    // 键盘监听 ⌘F / Esc
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') {
+        const previewEl = document.getElementById('preview');
+        const rect = previewEl?.getBoundingClientRect();
+        if (rect && rect.top < window.innerHeight && rect.bottom > 0) {
+          e.preventDefault();
+          openDemoSearch();
+        }
+      }
+      if (e.key === 'Escape') {
+        closeDemoSearch();
+      }
+    });
 
     // FAQ 手风琴折叠展开
     function toggleFaq(headerElement) {
