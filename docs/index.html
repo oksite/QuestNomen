@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuestNomen - 本地优先的极简 Markdown 桌面知识库</title>
-  <meta name="description" content="QuestNomen 是一款基于 Tauri 2、Next.js 15 与 Rust 构建的极简、安全、本地优先 Markdown 桌面知识库。无需账号、无需云端，纯标准 .md 存储，内置双梯队防丢与代码高亮。">
-  <meta name="keywords" content="QuestNomen, Markdown 编辑器, 本地优先, Local-First, Tauri 2, 知识库, 笔记软件, BlockNote, 开源笔记">
+  <title>QuestNomen - Local-First Markdown Desktop Knowledge Base | Block-Style & Pure Ownership</title>
+  <meta name="description" content="QuestNomen is a local-first, minimalist Markdown desktop knowledge base built with Tauri 2 and Rust. Featuring WYSIWYG block editing, syntax highlighting, multi-level snapshots, and offline full-text search. 100% owned by you.">
+  <meta name="keywords" content="QuestNomen, Markdown editor, Local-First, Tauri 2, knowledge base, notes app, BlockNote, open source notes">
   <meta name="author" content="oksite">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://questnomen.com/">
@@ -13,16 +13,16 @@
   <!-- Open Graph 社交分享卡片协议 (WeChat, Discord, Telegram, Facebook, Slack) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QuestNomen">
-  <meta property="og:title" content="QuestNomen - 本地优先的极简 Markdown 桌面知识库">
-  <meta property="og:description" content="无需账号、无需云端。基于 Tauri 2 与 Rust 构建的跨平台极简 Markdown 桌面知识库，纯文本本地存储，内置双梯队数据防丢机制。">
+  <meta property="og:title" content="QuestNomen - Local-First Markdown Desktop Knowledge Base">
+  <meta property="og:description" content="No accounts, no cloud dependencies. A minimalist Markdown desktop knowledge base built with Tauri 2 and Rust, featuring plaintext local storage and two-tier data protection.">
   <meta property="og:url" content="https://questnomen.com/">
   <meta property="og:image" content="https://questnomen.com/img/dark.jpg">
-  <meta property="og:image:alt" content="QuestNomen 软件界面预览">
+  <meta property="og:image:alt" content="QuestNomen App UI Preview">
 
   <!-- Twitter / X Card 协议 -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QuestNomen - 本地优先的极简 Markdown 桌面知识库">
-  <meta name="twitter:description" content="基于 Tauri 2 + Rust 构建的本地优先极简桌面知识库，纯标准 .md 存储，毫秒级冷启动。">
+  <meta name="twitter:title" content="QuestNomen - Local-First Markdown Desktop Knowledge Base">
+  <meta name="twitter:description" content="Local-first minimalist Markdown desktop knowledge base built with Tauri 2 and Rust. Pure plaintext .md storage with sub-second cold starts.">
   <meta name="twitter:image" content="https://questnomen.com/img/dark.jpg">
 
   <!-- Schema.org 结构化数据 (Google 搜索富文本摘要与软件索引卡) -->
@@ -40,7 +40,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "基于 Tauri 2 与 Rust 构建的极简、安全、本地优先 Markdown 桌面知识库，纯标准 .md 物理存储，内置双梯队防丢快照体系。",
+        "description": "A minimalist, secure, local-first Markdown desktop knowledge base built with Tauri 2 and Rust. Pure standard .md plaintext storage with built-in two-tier snapshot protection.",
         "downloadUrl": "https://github.com/oksite/QuestNomen/releases",
         "softwareVersion": "2.0.1",
         "license": "https://github.com/oksite/QuestNomen/blob/main/LICENSE"
@@ -1634,12 +1634,6 @@
         <span>QuestNomen</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#features" data-i18n="nav.features">功能特性</a></li>
-        <li><a href="#download" data-i18n="nav.download">下载安装</a></li>
-        <li><a href="#faq" data-i18n="nav.faq">帮助与排错</a></li>
-      </ul>
-
       <div class="nav-actions">
         <!-- 中英文切换按钮 -->
         <button type="button" class="btn-lang" onclick="toggleLanguage()" id="btn-lang-toggle" title="Switch Language / 切换语言">
@@ -1648,7 +1642,7 @@
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-          <span id="btn-lang-text">English</span>
+          <span id="btn-lang-text">中文</span>
         </button>
 
         <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" class="btn-github">
@@ -1666,18 +1660,14 @@
     <div class="container">
       <div class="hero-badge">
         <span class="dot"></span>
-        <span data-i18n="hero.badge">QuestNomen v2.0 正式发布 · 本地优先新范式</span>
+        <span data-i18n="hero.badge">QuestNomen v2.0 Released · The Local-First Paradigm</span>
       </div>
 
-      <h1 data-i18n-html="hero.title">
-        让思考自由流淌<br>
-        <span class="gradient-text">让文档长久安放于本地</span>
-      </h1>
+      <h1 data-i18n-html="hero.title">Let Thoughts Flow Freely,<br>
+        <span class="gradient-text">Keep Documents Safely Local</span></h1>
 
-      <p class="lead" data-i18n-html="hero.lead">
-        无需注册账号、无需云端存储、拒绝专有数据库捆绑。<br>
-        基于 <strong>Tauri 2</strong> 与 <strong>Rust</strong> 打造的极简桌面 Markdown 知识库，兼具所见即所得排版与纯文本安全。
-      </p>
+      <p class="lead" data-i18n-html="hero.lead">No account required, no cloud dependencies, no proprietary database lock-in.<br>
+        A minimalist desktop Markdown knowledge base built with <strong>Tauri 2</strong> and <strong>Rust</strong>, blending WYSIWYG styling with pure plaintext safety.</p>
 
       <div class="hero-cta">
         <div class="cta-buttons">
@@ -1687,25 +1677,25 @@
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span id="hero-dl-text" data-i18n="hero.btn.download">免费下载 QuestNomen</span>
+            <span id="hero-dl-text" data-i18n="hero.btn.download">Free Download QuestNomen</span>
           </a>
 
           <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <span data-i18n="hero.btn.github">探索开源仓库</span>
+            <span data-i18n="hero.btn.github">Explore GitHub Repo</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
         </div>
-        <p class="cta-note" data-i18n="hero.note">完全免费 · 木兰开源许可 · 适配 macOS (M系列/Intel) 与 Windows 10/11</p>
+        <p class="cta-note" data-i18n="hero.note">100% Free · MulanPSL-2.0 License · Native for macOS (Apple Silicon/Intel) & Windows 10/11</p>
       </div>
 
       <!-- 软件窗口交互预览 -->
       <div class="preview-section" id="preview">
         <div class="preview-tabs">
-          <button class="tab-btn active" id="tab-dark" onclick="switchTheme('dark')" data-i18n="preview.tab.dark">🌙 暗色主题 (Dark Mode)</button>
-          <button class="tab-btn" id="tab-light" onclick="switchTheme('light')" data-i18n="preview.tab.light">☀️ 亮色主题 (Light Mode)</button>
+          <button class="tab-btn active" id="tab-dark" onclick="switchTheme('dark')" data-i18n="preview.tab.dark">🌙 Dark Mode</button>
+          <button class="tab-btn" id="tab-light" onclick="switchTheme('light')" data-i18n="preview.tab.light">☀️ Light Mode</button>
         </div>
 
         <div class="window-frame">
@@ -1715,7 +1705,7 @@
               <div class="dot-item dot-yellow"></div>
               <div class="dot-item dot-green"></div>
             </div>
-            <div class="window-title" data-i18n="preview.title">QuestNomen - 本地文档编辑与知识管理</div>
+            <div class="window-title" data-i18n="preview.title">QuestNomen - Local Markdown Knowledge Base</div>
           </div>
           <div class="window-content">
             <!-- 真实可交互的 QuestNomen 体验区 -->
@@ -1951,51 +1941,51 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
   <section class="features-section" id="features">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="features.title">回归纯粹的个人知识管理</h2>
-        <p class="section-desc" data-i18n="features.desc">抛弃沉重的云端依赖，让每一次敲击键盘都伴随着安心与流畅。</p>
+        <h2 class="section-title" data-i18n="features.title">Return to Pure Personal Knowledge Management</h2>
+        <p class="section-desc" data-i18n="features.desc">Leave behind heavy cloud dependencies; enjoy peace of mind and speed with every keystroke.</p>
       </div>
 
       <div class="features-grid">
         <!-- 特性 1 -->
         <div class="feature-card">
           <div class="feature-icon-box">🔒</div>
-          <h3 data-i18n="f1.title">100% 本地优先，数据零上传</h3>
-          <p data-i18n-html="f1.desc">没有注册登录，没有后台联网上传，不绑定专有数据库。所有的文档均为标准 <code>.md</code> 纯文本，任何外部编辑器均可随时打开与自由备份。</p>
+          <h3 data-i18n="f1.title">100% Local-First, Zero Data Upload</h3>
+          <p data-i18n-html="f1.desc">No login or sign-up, zero background network uploads, and no proprietary database lock-in. All notes are standard plaintext <code>.md</code> files, fully readable by any external editor anytime.</p>
         </div>
 
         <!-- 特性 2 -->
         <div class="feature-card">
           <div class="feature-icon-box">✍️</div>
-          <h3 data-i18n="f2.title">块级富文本 + 自由 Markdown</h3>
-          <p data-i18n-html="f2.desc">基于 BlockNote 深度定制，键入 <code>/</code> 即可快速唤出多级标题、代码块、列表与表格。享受类似飞书 / Notion 的现代交互，同时保留纯净 Markdown 文本存储。</p>
+          <h3 data-i18n="f2.title">Block WYSIWYG + Clean Markdown</h3>
+          <p data-i18n-html="f2.desc">Deeply customized BlockNote editor. Press <code>/</code> to insert headings, code blocks, lists, and tables. Modern Notion-like ease with pure Markdown under the hood.</p>
         </div>
 
         <!-- 特性 3 -->
         <div class="feature-card">
           <div class="feature-icon-box">🛡️</div>
-          <h3 data-i18n="f3.title">双梯队数据防丢机制</h3>
-          <p data-i18n-html="f3.desc">内置自动保护备份机制与完整的历史快照体系。无论是意外关闭还是系统断电，随时一键时间旅行，精准回滚历史版本。</p>
+          <h3 data-i18n="f3.title">Two-Tier Data Loss Prevention</h3>
+          <p data-i18n-html="f3.desc">Built-in auto-save protection and full historical snapshot engine. Whether accidental closure or power loss, travel back in time with precision rollback.</p>
         </div>
 
         <!-- 特性 4 -->
         <div class="feature-card">
           <div class="feature-icon-box">🎨</div>
-          <h3 data-i18n="f4.title">VS Code 级语法高亮</h3>
-          <p data-i18n-html="f4.desc">内置 Shiki 离线高亮引擎，完美支持 Bash、SQL、Docker、TypeScript、Python、JSON 等 20+ 常用语言。代码块与行内代码胶囊化排版，赏心悦目。</p>
+          <h3 data-i18n="f4.title">VS Code-Grade Syntax Highlighting</h3>
+          <p data-i18n-html="f4.desc">Embedded Shiki offline syntax engine supporting 20+ languages including Bash, SQL, Docker, TypeScript, Python, and JSON with gorgeous inline code pills.</p>
         </div>
 
         <!-- 特性 5 -->
         <div class="feature-card">
           <div class="feature-icon-box">⚡</div>
-          <h3 data-i18n="f5.title">Tauri 2 原生轻量架构</h3>
-          <p data-i18n-html="f5.desc">告别动辄数百兆内存的臃肿 Electron 壳。基于 Rust 与平台原生 WebView 构建，冷启动毫秒级响应，安装包仅十几兆，常驻内存极低。</p>
+          <h3 data-i18n="f5.title">Tauri 2 Native Lightweight Core</h3>
+          <p data-i18n-html="f5.desc">Say goodbye to bloated 400MB+ Electron shells. Built on Rust and native WebView with sub-second cold starts, ~15MB installer size, and tiny RAM footprints.</p>
         </div>
 
         <!-- 特性 6 -->
         <div class="feature-card">
           <div class="feature-icon-box">🔍</div>
-          <h3 data-i18n="f6.title">全局模糊搜索与多标签页</h3>
-          <p data-i18n-html="f6.desc">支持按标题与正文关键字快速模糊检索，瞬间定位历史记录。多标签页自由开合与自动标题提取，让长篇写作井井有条。</p>
+          <h3 data-i18n="f6.title">Global Fuzzy Search & Multi-Tabs</h3>
+          <p data-i18n-html="f6.desc">Instant fuzzy search across titles and document content. Effortless multi-tab browsing and automatic title extraction keep long-form writing organized.</p>
         </div>
       </div>
     </div>
@@ -2005,56 +1995,56 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
   <section class="compare-section" id="compare">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="compare.title">为什么选择 QuestNomen？</h2>
-        <p class="section-desc" data-i18n="compare.desc">比云笔记更私密安全，比传统文本编辑器更优雅智能。</p>
+        <h2 class="section-title" data-i18n="compare.title">Why Choose QuestNomen?</h2>
+        <p class="section-desc" data-i18n="compare.desc">More private and secure than cloud apps, more elegant and modern than traditional text editors.</p>
       </div>
 
       <div class="compare-card">
         <table class="compare-table">
           <thead>
             <tr>
-              <th data-i18n="compare.th.criteria">对比维度</th>
+              <th data-i18n="compare.th.criteria">Dimension</th>
               <th class="highlight-cell">QuestNomen</th>
-              <th data-i18n="compare.th.cloud">传统商业云笔记</th>
-              <th data-i18n="compare.th.traditional">普通 Markdown 工具</th>
+              <th data-i18n="compare.th.cloud">Cloud Note Apps</th>
+              <th data-i18n="compare.th.traditional">Standard Markdown Editors</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td data-i18n="compare.r1.title">数据自主权</td>
-              <td class="highlight-cell" data-i18n="compare.r1.qn">100% 本地明文掌控</td>
-              <td data-i18n="compare.r1.cloud">保存在云端服务器，存在隐私与停服风险</td>
-              <td data-i18n="compare.r1.trad">保存在本地</td>
+              <td data-i18n="compare.r1.title">Data Sovereignty</td>
+              <td class="highlight-cell" data-i18n="compare.r1.qn">100% Local Plaintext Control</td>
+              <td data-i18n="compare.r1.cloud">Stored on cloud servers; risk of leaks & sunsetting</td>
+              <td data-i18n="compare.r1.trad">Stored locally</td>
             </tr>
             <tr>
-              <td data-i18n="compare.r2.title">账号依赖</td>
-              <td class="highlight-cell" data-i18n="compare.r2.qn">无需注册，即开即用</td>
-              <td data-i18n="compare.r2.cloud">必须注册登录账号，强绑定绑定手机</td>
-              <td data-i18n="compare.r2.trad">通常无需账号</td>
+              <td data-i18n="compare.r2.title">Account Dependency</td>
+              <td class="highlight-cell" data-i18n="compare.r2.qn">Zero registration, instant use</td>
+              <td data-i18n="compare.r2.cloud">Mandatory sign-in & phone number binding</td>
+              <td data-i18n="compare.r2.trad">Usually no account needed</td>
             </tr>
             <tr>
-              <td data-i18n="compare.r3.title">编辑体验</td>
-              <td class="highlight-cell" data-i18n="compare.r3.qn">块级富文本 + 斜杠命令交互</td>
-              <td data-i18n="compare.r3.cloud">功能复杂臃肿，干扰创作</td>
-              <td data-i18n="compare.r3.trad">纯单调代码高亮，缺乏排版质感</td>
+              <td data-i18n="compare.r3.title">Editing Experience</td>
+              <td class="highlight-cell" data-i18n="compare.r3.qn">Block WYSIWYG + Slash commands</td>
+              <td data-i18n="compare.r3.cloud">Cluttered and distracting features</td>
+              <td data-i18n="compare.r3.trad">Monotonous raw text, lacking rich typesetting</td>
             </tr>
             <tr>
-              <td data-i18n="compare.r4.title">数据安全防丢</td>
-              <td class="highlight-cell" data-i18n="compare.r4.qn">内置双梯队快照 + 历史版本回滚</td>
-              <td data-i18n="compare.r4.cloud">依赖网络同步冲突处理</td>
-              <td data-i18n="compare.r4.trad">通常仅简单覆盖保存，误删难找回</td>
+              <td data-i18n="compare.r4.title">Data Loss Prevention</td>
+              <td class="highlight-cell" data-i18n="compare.r4.qn">Two-tier snapshots + version time-travel</td>
+              <td data-i18n="compare.r4.cloud">Depends on network sync conflict handling</td>
+              <td data-i18n="compare.r4.trad">Simple overwrite; hard to recover deletions</td>
             </tr>
             <tr>
-              <td data-i18n="compare.r5.title">系统资源占用</td>
-              <td class="highlight-cell" data-i18n="compare.r5.qn">极低 (Tauri 2 / Rust 原生架构)</td>
-              <td data-i18n="compare.r5.cloud">极高 (通常占用 400MB+ 内存)</td>
-              <td data-i18n="compare.r5.trad">中等或偏高</td>
+              <td data-i18n="compare.r5.title">System Footprint</td>
+              <td class="highlight-cell" data-i18n="compare.r5.qn">Extremely Low (Tauri 2 / Rust native)</td>
+              <td data-i18n="compare.r5.cloud">High (typically 400MB+ RAM)</td>
+              <td data-i18n="compare.r5.trad">Moderate to high</td>
             </tr>
             <tr>
-              <td data-i18n="compare.r6.title">代码语法高亮</td>
-              <td class="highlight-cell" data-i18n="compare.r6.qn">VS Code 同源 Shiki 引擎内置</td>
-              <td data-i18n="compare.r6.cloud">通常语法着色较弱</td>
-              <td data-i18n="compare.r6.trad">视插件而定</td>
+              <td data-i18n="compare.r6.title">Code Highlighting</td>
+              <td class="highlight-cell" data-i18n="compare.r6.qn">Built-in Shiki engine (VS Code standard)</td>
+              <td data-i18n="compare.r6.cloud">Basic or weak coloring</td>
+              <td data-i18n="compare.r6.trad">Depends on third-party plugins</td>
             </tr>
           </tbody>
         </table>
@@ -2066,8 +2056,8 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
   <section class="download-section" id="download">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="download.title">立即开启专注写作</h2>
-        <p class="section-desc" data-i18n="download.desc">无商业推广、无捆绑软件，直接下载对应平台的最新安装镜像。</p>
+        <h2 class="section-title" data-i18n="download.title">Start Focused Writing Today</h2>
+        <p class="section-desc" data-i18n="download.desc">No ads, no bundled software. Download the latest installer for your operating system.</p>
       </div>
 
       <div class="download-grid">
@@ -2078,19 +2068,17 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
               <span class="platform-icon">🍎</span>
               <span class="platform-name">macOS</span>
             </div>
-            <p class="platform-desc" data-i18n="mac.desc">原生适配 Apple Silicon (M1/M2/M3/M4 系列芯片) 及 Intel x64 架构。要求 macOS 11 (Big Sur) 及更高版本。</p>
+            <p class="platform-desc" data-i18n="mac.desc">Native for Apple Silicon (M1/M2/M3/M4 series) and Intel x64. Requires macOS 11 (Big Sur) or later.</p>
           </div>
 
           <div class="download-options">
             <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" class="dl-btn featured">
-              <span data-i18n="mac.btn">下载 macOS 安装镜像 (.dmg)</span>
-              <span class="tag" data-i18n="mac.tag">最新 Release</span>
+              <span data-i18n="mac.btn">Download for macOS (.dmg)</span>
+              <span class="tag" data-i18n="mac.tag">Latest Release</span>
             </a>
           </div>
 
-          <p class="gatekeeper-tip" data-i18n-html="mac.gatekeeper">
-            💡 <strong>首次打开提示</strong>：由于开源软件未购买苹果商业年费证书，首次双击如提示“无法验证开发者”或“已损坏”，请前往下方系统设置或终端解锁。<a href="#faq" style="color:var(--accent); text-decoration:none; margin-left:4px; font-weight:600;">查看 macOS 详细修复指引 ↓</a>
-          </p>
+          <p class="gatekeeper-tip" data-i18n-html="mac.gatekeeper">💡 <strong>First Launch Tip</strong>: As an open-source project without a paid Apple commercial certificate, macOS Gatekeeper may warn "unidentified developer" or "damaged". Easily bypass it in Settings or Terminal. <a href="#faq" style="color:var(--accent); text-decoration:none; margin-left:4px;">View Quick Fix ↓</a></p>
         </div>
 
         <!-- Windows -->
@@ -2100,19 +2088,17 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
               <span class="platform-icon">🪟</span>
               <span class="platform-name">Windows</span>
             </div>
-            <p class="platform-desc" data-i18n="win.desc">支持 Windows 10 与 Windows 11 64 位操作系统。依赖系统内置的 Microsoft Edge WebView2 Runtime。</p>
+            <p class="platform-desc" data-i18n="win.desc">Supports Windows 10 & 11 64-bit OS. Relies on the standard Microsoft Edge WebView2 Runtime.</p>
           </div>
 
           <div class="download-options">
             <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" class="dl-btn featured">
-              <span data-i18n="win.btn">下载 Windows 安装程序 (.exe / .msi)</span>
-              <span class="tag" data-i18n="mac.tag">最新 Release</span>
+              <span data-i18n="win.btn">Download for Windows (.exe / .msi)</span>
+              <span class="tag" data-i18n="mac.tag">Latest Release</span>
             </a>
           </div>
 
-          <p class="gatekeeper-tip" data-i18n-html="win.tip">
-            💡 支持 NSIS 向导安装包与企业级 MSI 部署包，下载后双击即可自动完成安装并创建桌面快捷方式。
-          </p>
+          <p class="gatekeeper-tip" data-i18n-html="win.tip">💡 Supports NSIS installer and enterprise MSI packages. Double-click after download to complete installation and create desktop shortcuts.</p>
         </div>
       </div>
     </div>
@@ -2123,8 +2109,8 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
     <div class="container">
       <div class="section-header">
         <span class="section-tag" data-i18n="faq.tag">HELP & FAQ</span>
-        <h2 class="section-title" data-i18n="faq.title">常见疑问与使用指南</h2>
-        <p class="section-desc" data-i18n="faq.desc">解决安装、排错与日常管理中的所有困惑，安心体验纯本地笔记。</p>
+        <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+        <p class="section-desc" data-i18n="faq.desc">Answers to questions about data storage, sync, safety, and open source.</p>
       </div>
 
       <div class="faq-container">
@@ -2133,11 +2119,9 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
           <div class="mac-fix-header">
             <div class="mac-fix-icon">🍎</div>
             <div class="mac-fix-meta">
-              <div class="mac-fix-badge" data-i18n="macfix.badge">重点指引 · macOS Gatekeeper 安全拦截排错</div>
-              <h3 class="mac-fix-title" data-i18n="macfix.title">macOS 首次打开提示“无法验证开发者”或“已损坏”如何解决？</h3>
-              <p class="mac-fix-desc" data-i18n-html="macfix.desc">
-                QuestNomen 属于纯净开源软件，未向苹果官方购买高昂年费的商业签名证书。macOS 默认的安全门禁机制（Gatekeeper）在首次打开未签名应用时会进行警告拦截。<strong>此为正常系统机制，请放心使用，通过以下任一方式即可秒解：</strong>
-              </p>
+              <div class="mac-fix-badge" data-i18n="macfix.badge">Essential Guide · macOS Gatekeeper Troubleshooting</div>
+              <h3 class="mac-fix-title" data-i18n="macfix.title">How to fix macOS "App is damaged" or "Unidentified developer" on first launch?</h3>
+              <p class="mac-fix-desc" data-i18n-html="macfix.desc">QuestNomen is 100% open-source software and does not purchase Apple's expensive commercial signing certificate. Apple's built-in Gatekeeper security mechanism blocks unnotarized apps by default. <strong>This is normal expected behavior. Use either method below to instantly unblock:</strong></p>
             </div>
           </div>
 
@@ -2146,35 +2130,35 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
             <div class="solution-header">
               <div class="solution-tag-label">
                 <span class="solution-badge-num">方案 A</span>
-                <strong data-i18n="macfix.a.title">系统设置放行</strong>
+                <strong data-i18n="macfix.a.title">Method A: macOS System Settings</strong>
               </div>
-              <span class="solution-badge-sub" data-i18n="macfix.a.badge">推荐小白 · 无需命令行</span>
+              <span class="solution-badge-sub" data-i18n="macfix.a.badge">Beginner Friendly · No Terminal</span>
             </div>
 
             <div class="steps-flow">
               <div class="step-card">
                 <div class="step-num-badge">1</div>
                 <div class="step-text">
-                  <strong data-i18n="macfix.a.s1.t">点击【完成】</strong>
-                  <p data-i18n="macfix.a.s1.d">首次双击弹窗提示拦截时，点击“完成”（切勿移到废纸篓）。</p>
+                  <strong data-i18n="macfix.a.s1.t">Click "Done"</strong>
+                  <p data-i18n="macfix.a.s1.d">When the warning dialog pops up on first launch, click "Done" (do NOT click "Move to Trash").</p>
                 </div>
               </div>
               <div class="step-card">
                 <div class="step-num-badge">2</div>
                 <div class="step-text">
-                  <strong data-i18n="macfix.a.s2.t">打开系统设置</strong>
-                  <p data-i18n-html="macfix.a.s2.d">进入 Mac <strong>「系统设置」➜「隐私与安全性」</strong>。</p>
+                  <strong data-i18n="macfix.a.s2.t">Open System Settings</strong>
+                  <p data-i18n-html="macfix.a.s2.d">Go to Mac <strong>"System Settings" ➜ "Privacy & Security"</strong>.</p>
                 </div>
               </div>
               <div class="step-card">
                 <div class="step-num-badge">3</div>
                 <div class="step-text">
-                  <strong data-i18n="macfix.a.s3.t">点击【仍要打开】</strong>
-                  <p data-i18n-html="macfix.a.s3.d">滑到“安全性”区域，点击<strong>【仍要打开】</strong>并输入开机密码。</p>
+                  <strong data-i18n="macfix.a.s3.t">Click "Open Anyway"</strong>
+                  <p data-i18n-html="macfix.a.s3.d">Scroll down to the "Security" section, click <strong>"Open Anyway"</strong> and enter your Mac password.</p>
                 </div>
               </div>
             </div>
-            <p class="solution-tip" data-i18n-html="macfix.a.tip">💡 <strong>免设置小技巧</strong>：也可以在「访达 ➜ 应用程序」中，按住 <code>Control</code> 键同时右键点击 QuestNomen，选择“打开”。</p>
+            <p class="solution-tip" data-i18n-html="macfix.a.tip">💡 <strong>Quick Shortcut</strong>: In "Finder ➜ Applications", hold <code>Control</code> key and right-click QuestNomen, then select "Open".</p>
           </div>
 
           <!-- 方案 B：终端一行命令秒解（全宽代码块，不挤压） -->
@@ -2182,28 +2166,23 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
             <div class="solution-header">
               <div class="solution-tag-label">
                 <span class="solution-badge-num alt">方案 B</span>
-                <strong data-i18n="macfix.b.title">终端一行命令秒解</strong>
+                <strong data-i18n="macfix.b.title">Method B: One-line Terminal Command</strong>
               </div>
-              <span class="solution-badge-sub" data-i18n="macfix.b.badge">极客首选 · 彻底放行</span>
+              <span class="solution-badge-sub" data-i18n="macfix.b.badge">Geek Choice · Permanent Fix</span>
             </div>
 
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;" data-i18n="macfix.b.lead">
-              打开 Mac 自带的「终端 (Terminal)」应用，直接粘贴执行以下命令：
-            </p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;" data-i18n="macfix.b.lead">Open the macOS "Terminal" app, paste and run the following command:</p>
 
             <div class="terminal-box">
               <div class="terminal-prefix">$</div>
               <div class="terminal-code">sudo xattr -rd com.apple.quarantine /Applications/QuestNomen.app</div>
               <button type="button" class="btn-copy" onclick="copyCommand(this, 'sudo xattr -rd com.apple.quarantine /Applications/QuestNomen.app')">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                <span data-i18n="macfix.b.copy">复制命令</span>
+                <span data-i18n="macfix.b.copy">Copy Command</span>
               </button>
             </div>
 
-            <p class="solution-tip" style="margin-top:10px;" data-i18n-html="macfix.b.tip">
-              💡 若是刚下载完尚未拖入应用程序的 <code>.dmg</code> 镜像，也可直接执行：<br>
-              <code>xattr -cr ~/Downloads/QuestNomen*.dmg</code>
-            </p>
+            <p class="solution-tip" style="margin-top:10px;" data-i18n-html="macfix.b.tip">💡 If you just downloaded the <code>.dmg</code> file before dragging it to Applications, you can also run:<br><code>xattr -cr ~/Downloads/QuestNomen*.dmg</code></p>
           </div>
         </div>
 
@@ -2213,76 +2192,56 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
           <div class="faq-item active">
             <div class="faq-header" onclick="toggleFaq(this)">
               <div class="faq-question">
-                <span class="faq-cat-tag" data-i18n="faq.cat.storage">数据存储</span>
-                <span data-i18n="faq.q1">我的笔记和知识库究竟保存在哪里？如何自由备份？</span>
+                <span class="faq-cat-tag" data-i18n="faq.cat.storage">Data Storage</span>
+                <span data-i18n="faq.q1">Where are my notes stored, and how can I back them up?</span>
               </div>
               <div class="faq-toggle-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
             </div>
-            <div class="faq-body" data-i18n-html="faq.a1">
-              <p>所有的文档均 100% 保存在您本地电脑的实际物理磁盘中（默认位于系统的 <code>Documents/QuestNomen/</code> 目录下）。</p>
-              <p>软件底部状态栏会清晰显示当前真实生效的物理存储绝对路径。文档均为标准的纯文本 <code>.md</code>，您可以直接使用系统访达或文件资源管理器打开，随时使用 VS Code、Obsidian、Typora 编辑或直接打包压缩备份，毫无格式捆绑。</p>
-            </div>
+            <div class="faq-body" data-i18n-html="faq.a1"><p>All your documents are stored 100% locally on your computer's physical drive (by default in <code>Documents/QuestNomen/</code>).</p><p>QuestNomen never creates a closed proprietary database. Each notebook maps directly to a regular filesystem folder with standard <code>.md</code> plaintext files. You can copy, zip, or backup your notes at any time using external drives or cloud sync tools.</p></div>
           </div>
 
           <!-- FAQ 2 -->
           <div class="faq-item">
             <div class="faq-header" onclick="toggleFaq(this)">
               <div class="faq-question">
-                <span class="faq-cat-tag" data-i18n="faq.cat.sync">多端同步</span>
-                <span data-i18n="faq.q2">如果我想在多台电脑间同步笔记，应该怎么做？</span>
+                <span class="faq-cat-tag" data-i18n="faq.cat.sync">Multi-Device Sync</span>
+                <span data-i18n="faq.q2">How can I sync my notes across multiple computers?</span>
               </div>
               <div class="faq-toggle-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
             </div>
-            <div class="faq-body" data-i18n-html="faq.a2">
-              <p>因为 QuestNomen 采用标准纯文本与目录树存储，您可以任意搭配自己喜欢的同步方案：</p>
-              <p>
-                • <strong>云盘直存</strong>：直接将整个知识库文件夹建在 iCloud Drive、OneDrive、Dropbox 或坚果云内，实现多设备自动云同步；<br>
-                • <strong>Git 版本同步</strong>：在知识库目录执行 <code>git init</code>，推送到私有 GitHub / Gitee 仓库，兼具代码级版本追溯；<br>
-                • <strong>局域网直连</strong>：使用开源的 Syncthing 进行局域网内点对点加密直连同步，不经过任何第三方云服务器。
-              </p>
-            </div>
+            <div class="faq-body" data-i18n-html="faq.a2"><p>Because QuestNomen uses standard plaintext and standard directory trees, you have full freedom to choose your preferred sync method:</p><p>• <strong>Cloud Drives</strong>: Store your notebook folder directly in iCloud Drive, OneDrive, Dropbox, or Google Drive for automatic cross-device sync;<br>• <strong>Git Version Control</strong>: Run <code>git init</code> in your notebook folder and push to a private GitHub/GitLab repo for code-grade change history;<br>• <strong>LAN Peer-to-Peer</strong>: Use open-source Syncthing for encrypted P2P synchronization without third-party servers.</p></div>
           </div>
 
           <!-- FAQ 3 -->
           <div class="faq-item">
             <div class="faq-header" onclick="toggleFaq(this)">
               <div class="faq-question">
-                <span class="faq-cat-tag" data-i18n="faq.cat.safety">安全防丢</span>
-                <span data-i18n="faq.q3">误删文档或遭遇意外断电关机，会导致内容损坏丢失吗？</span>
+                <span class="faq-cat-tag" data-i18n="faq.cat.safety">Data Safety</span>
+                <span data-i18n="faq.q3">Will accidental deletion or sudden power loss cause document damage?</span>
               </div>
               <div class="faq-toggle-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
             </div>
-            <div class="faq-body" data-i18n-html="faq.a3">
-              <p>QuestNomen 建立了双梯队数据高可用与防丢体系：</p>
-              <p>
-                • <strong>回收站软删除</strong>：删除文档时直接调用系统底层废纸篓 / 回收站，绝不进行不可逆的物理硬抹除，误删可从容找回；<br>
-                • <strong>原子写入（Atomic Write）</strong>：保存时先写临时文件，落盘校验后再原子重命名，杜绝断电导致 0 字节文件损坏；<br>
-                • <strong>本地版本历史快照</strong>：每次编辑保存自动在后台生成时间戳版本快照（单文档最多保留 30 个版本），随时一键对比并时间旅行回滚。
-              </p>
-            </div>
+            <div class="faq-body" data-i18n-html="faq.a3"><p>QuestNomen implements a two-tier high-availability data loss prevention system:</p><p>• <strong>Trash Soft Deletion</strong>: Deleting notes moves them to the OS Recycle Bin/Trash, never irreversibly wiping files permanently;<br>• <strong>Atomic Writes</strong>: Saves write to a temporary file first and verify before atomic renaming, preventing 0-byte corrupted files during power loss;<br>• <strong>Local Snapshot History</strong>: Automatically saves timestamped version snapshots on edits (up to 30 per document) for instant one-click rollback.</p></div>
           </div>
 
           <!-- FAQ 4 -->
           <div class="faq-item">
             <div class="faq-header" onclick="toggleFaq(this)">
               <div class="faq-question">
-                <span class="faq-cat-tag" data-i18n="faq.cat.open">开源协议</span>
-                <span data-i18n="faq.q4">软件未来会收费、商业变现或转为云端订阅吗？</span>
+                <span class="faq-cat-tag" data-i18n="faq.cat.open">Open Source License</span>
+                <span data-i18n="faq.q4">Will QuestNomen charge fees or turn into a cloud subscription later?</span>
               </div>
               <div class="faq-toggle-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
             </div>
-            <div class="faq-body" data-i18n-html="faq.a4">
-              <p>QuestNomen 坚定践行“本地优先 (Local-First)”的设计哲学，采用<strong>木兰宽松许可证 (MulanPSL-2.0)</strong> 完全开源。</p>
-              <p>核心桌面端功能永久保持离线可用，绝不强制注册账号，绝无商业隐私追踪。您的数据所有权 100% 属于您自己。</p>
-            </div>
+            <div class="faq-body" data-i18n-html="faq.a4"><p>QuestNomen is firmly committed to the "Local-First" design philosophy and is 100% open source under the <strong>Mulan Permissive Software License (MulanPSL-2.0)</strong>.</p><p>Core desktop features are permanently available offline, with zero mandatory accounts and no commercial privacy tracking. 100% of your data belongs to you.</p></div>
           </div>
         </div>
       </div>
@@ -2293,11 +2252,11 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.repo">GitHub 仓库</a>
-        <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.releases">版本发布记录</a>
-        <a href="https://github.com/oksite/QuestNomen/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.issues">意见与反馈 (Issues)</a>
+        <a href="https://github.com/oksite/QuestNomen" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.repo">GitHub Repository</a>
+        <a href="https://github.com/oksite/QuestNomen/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.releases">Release Notes</a>
+        <a href="https://github.com/oksite/QuestNomen/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.links.issues">Issues & Feedback</a>
       </div>
-      <p data-i18n-html="footer.license">QuestNomen 采用 <a href="https://github.com/oksite/QuestNomen/blob/main/LICENSE" target="_blank" style="color:var(--text-muted);">木兰宽松许可证 (MulanPSL-2.0)</a> 开源 · Designed for independent thinkers.</p>
+      <p data-i18n-html="footer.license">QuestNomen is open source under the <a href="https://github.com/oksite/QuestNomen/blob/main/LICENSE" target="_blank" style="color:var(--text-muted);">Mulan Permissive Software License (MulanPSL-2.0)</a> · Designed for independent thinkers.</p>
     </div>
   </footer>
 
