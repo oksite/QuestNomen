@@ -2491,12 +2491,12 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
     }
   };
 
-  let currentLang = 'zh';
+  let currentLang = 'en';
   let activeDocId = 'welcome';
   let isDemoLocked = false;
 
   function setLanguage(lang) {
-    if (!I18N[lang]) lang = 'zh';
+    if (!I18N[lang]) lang = 'en';
     currentLang = lang;
 
     // 1. 设置 html lang 属性
@@ -2540,16 +2540,17 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
     // 7. 联动更新首屏操作系统下载按钮
     applyLocalizedOSButton();
 
-    // 8. 本地持久化储存
+    // 8. 纯本地 localStorage 持久化存储（不修改 URL 任何 query 参数）
     try {
       localStorage.setItem('questnomen_lang', lang);
-    } catch (e) {}
-
-    // 9. 更新 URL 参数（无需刷新页面）
-    try {
+      // 清理历史残留的 ?lang 参数，保持浏览器地址栏纯净
       const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      window.history.replaceState(null, '', url.toString());
+      if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        const cleanSearch = url.searchParams.toString();
+        const cleanUrl = url.pathname + (cleanSearch ? '?' + cleanSearch : '') + url.hash;
+        window.history.replaceState(null, '', cleanUrl);
+      }
     } catch (e) {}
   }
 
@@ -2802,21 +2803,13 @@ pub fn atomic_save_document(path: &Path, content: &str) -> Result<()> {
     }
   }
 
-  // 初始化语言设置
+  // 初始化语言设置（纯 localStorage 驱动，默认英文 English）
   (function initLanguage() {
-    let lang = 'zh';
+    let lang = 'en';
     try {
-      const param = new URLSearchParams(window.location.search).get('lang');
-      if (param && (param === 'en' || param === 'zh')) {
-        lang = param;
-      } else {
-        const stored = localStorage.getItem('questnomen_lang');
-        if (stored && (stored === 'en' || stored === 'zh')) {
-          lang = stored;
-        } else if (navigator.language && !navigator.language.toLowerCase().startsWith('zh')) {
-          // 国际用户或非中文浏览器自动显示英文
-          lang = 'en';
-        }
+      const stored = localStorage.getItem('questnomen_lang');
+      if (stored === 'en' || stored === 'zh') {
+        lang = stored;
       }
     } catch (e) {}
     setLanguage(lang);
